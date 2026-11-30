@@ -30,7 +30,7 @@ photoprism vision run [options] [filter]
 | Command Flag                   | Description                                                                                                               |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------------|
 | `--models MODELS`, `-m MODELS` | computer vision MODELS to run, e.g. caption, labels, or nsfw (default: "caption")                                         |
-| `--count NUMBER`, `-n NUMBER`  | maximum NUMBER of pictures to be processed (default: 100000)                                                              |
+| `--count NUMBER`, `-n NUMBER`  | maximum NUMBER of pictures to be processed (-1 for all) (default: -1)                                                     |
 | `--source TYPE`, `-s TYPE`     | custom data source TYPE (auto, default, image, marker, ollama, openai, vision) (default: "image")                         |
 | `--force`, `-f`                | force existing data to be updated if the model supports it and the source priority is equal to or higher (default: false) |
 
@@ -74,7 +74,7 @@ photoprism vision reset [options] [filter]
 | Command Flag                   | Description                                                                                       |
 |--------------------------------|---------------------------------------------------------------------------------------------------|
 | `--models MODELS`, `-m MODELS` | computer vision MODELS to reset, e.g. caption or labels                                           |
-| `--count NUMBER`, `-n NUMBER`  | maximum NUMBER of pictures to be processed (default: 100000)                                      |
+| `--count NUMBER`, `-n NUMBER`  | maximum NUMBER of pictures to be processed (-1 for all) (default: -1)                             |
 | `--source TYPE`, `-s TYPE`     | custom data source TYPE (auto, default, image, marker, ollama, openai, vision) (default: "image") |
 | `--yes`, `-y`                  | runs the command non-interactively (default: false)                                               |
 

@@ -74,7 +74,7 @@ To re-evaluate the existing library after enabling or tuning NSFW detection, run
 docker compose exec photoprism photoprism vision run --models nsfw
 ```
 
-Add `--force` to override existing `private` flags, and restrict the run to a subset of the library by appending a search filter (same syntax as the `--vision-filter` config option), for example:
+Without `--force`, pictures that are already private are skipped, so the run can only mark additional pictures as private. With `--force`, private pictures are checked as well and every checked picture's `private` flag is set to the result, so pictures you marked as private yourself become public again if no NSFW content is detected. To keep those flags, restrict the run to a subset of the library by appending a search filter (same syntax as the `--vision-filter` config option), for example:
 
 ```bash
 docker compose exec photoprism photoprism vision run --models nsfw --force public:true

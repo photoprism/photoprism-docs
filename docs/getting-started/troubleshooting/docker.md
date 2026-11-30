@@ -155,6 +155,22 @@ We recommend the `user` property, which starts the container as a non-root user.
 !!! abstract ""
     If you are experiencing a similar problem with a custom configuration that we did not provide or recommend, please try changing it to see if that helps before [asking our team](https://www.photoprism.app/kb/getting-support/) or [community members](https://github.com/photoprism/photoprism/discussions) for support. 🛟
 
+### Hardware Transcoding
+
+If you have configured a hardware encoder for [video transcoding](../advanced/transcoding.md), a log message similar to the following indicates that it could not be started:
+
+```
+h264_qsv: could not start the hardware encoder, its drivers or runtime libraries may be missing, the device may not be accessible, or the GPU may not support the requested settings
+```
+
+PhotoPrism then transcodes the video in software, so it still plays, but transcoding takes longer and uses more CPU. The message is logged once per encoder and process. To resolve the issue, check the following:
+
+1. **Drivers and runtime libraries:** Depending on your hardware, FFmpeg may need additional packages. With our Docker images and the default entrypoint, you can install them automatically with [`PHOTOPRISM_INIT`](../advanced/transcoding.md#gpu-drivers), e.g. `"intel"` for [Intel Quick Sync](../advanced/transcoding.md#intel-quick-sync). NVIDIA GPUs require the [NVIDIA Container Toolkit](../advanced/transcoding.md#nvidia-container-toolkit) on the host. If you bypass the default entrypoint, e.g. in the [hardened configuration](../advanced/docker-security.md#hardened-configuration), install the required packages in a custom image instead.
+2. **Device access:** The GPU devices, such as `/dev/dri`, must be shared with the container in the `devices:` section of the `photoprism` service, and the user it runs as must be allowed to access them. With `user: "1000"`, the `video` and `render` groups of our images are kept, whereas `user: "1000:1000"` drops them, so you may need to add the host's group IDs with [`group_add`](https://docs.docker.com/reference/compose-file/services/#group_add).
+3. **GPU support:** Some GPUs do not support all encoding features. In this case, try a different [encoder](../advanced/transcoding.md#avc-encoders), e.g. `vaapi` instead of `intel`.
+
+To see the exact FFmpeg command and its error output, [enable trace log mode](../advanced/transcoding.md#enabling-trace-log-mode) and transcode a video again.
+
 ### IPTables Firewall
 
 On Linux, Docker manipulates the `iptables` rules to provide network isolation. This does have some implications for what you need to do if you want to have your own policies in addition to the rules Docker manages.

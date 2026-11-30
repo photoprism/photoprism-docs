@@ -103,11 +103,11 @@ If a model type is omitted, PhotoPrism will use the built-in defaults for `label
 | `newly-indexed` | Metadata worker after indexing + manual                                    | External/Ollama/OpenAI without slowing import. |
 | `on-demand`     | Manual, metadata worker, and scheduled jobs                                | Broad coverage without index path.             |
 | `on-schedule`   | Scheduled jobs + manual                                                    | Nightly/cron-style runs.                       |
-| `always`        | Indexing, metadata, scheduled, manual                                      | High-priority models; watch resource use.      |
+| `always`        | Indexing, metadata, scheduled, manual                                      | Fast built-in models only.                     |
 | `never`         | Never executes                                                             | Keep definition without running it.            |
 
 !!! tldr ""
-    For performance reasons, `on-index` is only supported for built-in local models.
+    For performance reasons, `on-index` and `always` are only supported for built-in local models. Do not use them for models served through [Ollama](using-ollama.md) or [OpenAI](using-openai.md), as this slows down indexing considerably, and with `always` also all other operations. Leave these models at `auto` or set `newly-indexed`, so that newly indexed pictures are processed in the background.
 
 ### Options
 

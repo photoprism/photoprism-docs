@@ -32,7 +32,7 @@ When *Super Admins* change settings such as the language or theme, these automat
 
 *Visitors* cannot be added manually. This special role is tied to a system account that represents anonymous users who use links to view albums or other content that has been shared with them. Visitors can only access these resources and cannot log in with a username or password. Other than guests, they also cannot retain their personal settings for longer than their browsing session lasts.
 
-Roles determine what users can browse, search, and download in PhotoPrism. Thumbnail and video URLs contain a preview token that is only issued to authorized users and sessions. They are designed to be cached by browsers and content delivery networks, so they work without additional authentication for as long as that token is valid, including when an authorized user passes one on. See [Preview & Download Tokens](../../developer-guide/api/tokens.md) for details.
+Roles determine what users can browse, search, and download in PhotoPrism. Thumbnail and video URLs contain a preview token that is issued only to authorized users and sessions. These URLs are designed to be cached by browsers and content delivery networks, so additional authentication is not required for as long as the token remains valid — including when an authorized user passes a URL on to others. See [Preview & Download Tokens](../../developer-guide/api/tokens.md) for details.
 
 !!! example ""
     *User* and *Viewer* are available with Essentials and Plus; our Community Edition provides *Admin*, *Guest*, and *Visitor*. PhotoPrism Pro offers additional roles for delegated administration and upload-centric workflows — see [Managing User Accounts](https://www.photoprism.app/pro/kb/roles/) in the Pro Knowledge Base.

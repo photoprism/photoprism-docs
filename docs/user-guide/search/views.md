@@ -35,3 +35,9 @@ Additionally, you can open your photos/videos in *fullscreen mode* and start a s
     - **Ctrl + H** : Show/Hide Caption
     - **Ctrl + M** : Mute/Unmute
     - **Ctrl + L** : Like/Unlike
+
+## Sort Order
+
+In our [preview builds](../../getting-started/updates.md#development-preview), the sort button (:material-sort-variant:) at the end of the search field opens a menu with the sort orders available on the current page. Each entry has two arrows: :material-arrow-down: sorts in the order its name describes, for example the newest pictures or the names from A to Z first, and :material-arrow-up: reverses it. Clicking an entry sorts in the order it describes, and clicking the selected entry again reverses the direction. The button shows the arrow of the current direction, and each page remembers the order you chose.
+
+Photo pages offer *Newest*, *Title*, *File Name*, *File Size*, *Video Duration*, *Recently Added*, and *Recently Edited*. The [Archive](../organize/archive.md) adds *Recently Archived*, and the other pages, except [Review](../organize/review.md), add *Visual Similarity* and *Most Relevant*. Album pages offer *Name*, *Favorites*, *Location*, and *Recently Added*, plus *Newest* for [Moments](../organize/moments.md), [Calendar](../organize/calendar.md), and [Folders](../organize/folders.md), and *Recently Edited* for [Albums](../organize/albums.md). When sorted by *Newest*, albums without a year are listed last in both directions.

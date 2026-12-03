@@ -19,6 +19,8 @@ The following filters can be set via dropdowns in the search toolbar:
 
 * Country, Year, Month, Order, Camera, [Color](../../developer-guide/metadata/colors.md#standard-colors), Category.
 
+In our [preview builds](../../getting-started/updates.md#development-preview), the dropdowns are Type, Country, Camera, Year, Month, [Color](../../developer-guide/metadata/colors.md#standard-colors), and Category, and you can change the order of the results with the [sort button](views.md#sort-order) at the end of the search field.
+
 If you set multiple filters, only pictures that meet all filter criteria will be displayed in the search result. Filters can generally be combined unless they contradict each other.
 
  ![Screenshot](../organize/img/filter-bar-2503.jpg){ class="shadow" }

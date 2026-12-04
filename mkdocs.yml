@@ -15,6 +15,7 @@ nav:
       - PikaPods: getting-started/cloud/pikapods.md
       - DigitalOcean: getting-started/cloud/digitalocean.md
       - Hostinger: getting-started/cloud/hostinger.md
+      - Weeny Cloud: getting-started/cloud/weeny-cloud.md
     - Raspberry Pi:
       - Requirements: getting-started/raspberry-pi.md
       - SD Card Image: getting-started/raspberry-pi/microsd-image.md

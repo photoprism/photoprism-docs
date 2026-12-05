@@ -46,7 +46,7 @@ In addition to resource-specific scopes such as `photos`, `albums`, `webdav`, `m
 Note that `write` is not a strictly write-only scope: it excludes search, view, and download requests, but the `POST`, `PUT`, and `DELETE` requests it permits generally respond with the affected resource, which may include its metadata. The same applies to resource-specific scopes limited to `write`, such as `files write`.
 
 !!! example ""
-    Clients authenticated with app passwords are unable to change the account password or manage user accounts, even if you specify all scopes or use the wildcard `"*"` to allow all.
+    Clients that are authenticated with app passwords generally cannot change the account password or manage user accounts, even if you specify all scopes or use the wildcard `"*"` to allow all. These limitations are intended to prevent accidental changes, such as an app locking you out of your account. However, granting full access to untrusted apps is still not safe or recommended, and you should only allow the scopes that an app needs.
 
 ## Access Tokens
 

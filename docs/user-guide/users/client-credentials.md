@@ -50,7 +50,7 @@ docker compose exec photoprism photoprism show scopes
 You can then pass one or more of those scope names to `photoprism auth add` or `photoprism clients add`, depending on whether you need an app password, an access token, or OAuth2 client credentials.
 
 !!! note ""
-    Clients authenticated with app passwords are unable to change the account password or manage user accounts, even if you specify all scopes or use the wildcard `"*"` to allow all.
+    Clients that are authenticated with app passwords generally cannot change the account password or manage user accounts, even if you specify all scopes or use the wildcard `"*"` to allow all. These limitations are intended to prevent accidental changes, such as an app locking you out of your account. However, granting full access to untrusted apps is still not safe or recommended, and you should only allow the scopes that an app needs.
 
 ## Access Tokens
 

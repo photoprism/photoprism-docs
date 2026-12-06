@@ -39,7 +39,14 @@ Replace `photoprism` if your Compose service has a different name. For other ins
 4. Review the requested permissions and approve access. The agent completes the connection automatically.
 5. Try a request such as “Find my latest ten pictures” or “Which PhotoPrism filters can I use to search by date?”
 
-The permissions you approve and your account's permissions determine which pictures, albums, people, and labels the agent can access.
+The permissions you approve and your account's permissions determine which pictures, albums, people, and labels the agent can access:
+
+- *Photos* lets the agent search and view your pictures and videos with their details, such as labels, people, place names, camera, captions, and file names. Searching by location is part of searching pictures, as in the web app.
+- *Places* adds your place albums and the exact GPS coordinates of pictures.
+- *Albums*, *Folders*, *Moments*, and *Calendar* add the collections of that type.
+- *People* and *Labels* let the agent list them.
+
+The agent never sees more than your account can see in the web app.
 
 ## Manage Connected Apps
 

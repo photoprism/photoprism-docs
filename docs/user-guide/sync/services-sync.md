@@ -24,6 +24,7 @@ Under [Settings > Services](../settings/sync.md) you can connect your PhotoPrism
 - *Upload local files* will upload all files (including private or archived ones) from PhotoPrism to your service that do not yet exist there
 - *Preserve filenames* will keep filenames without renaming them
 - *Sync raw and video files* will upload/download raw and video files alongside with JPEGs.
+- *Sync YAML sidecar files* will upload/download the YAML sidecar files that contain picture metadata. It is enabled by default; if the remote server refuses YAML files while accepting other files, PhotoPrism disables it for this service and logs a warning (see [Settings > Services](../settings/sync.md#remote-sync-options)).
 
 ### Troubleshooting Slow or Depth-Limited Servers
 

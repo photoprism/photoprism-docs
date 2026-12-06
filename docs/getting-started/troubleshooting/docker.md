@@ -196,6 +196,25 @@ networks:
 !!! note ""
     All network configuration changes require a restart of the affected services and/or the Docker daemon to take effect.
 
+## Health Checks
+
+PhotoPrism provides two endpoints that you can use for container health checks and dependent services:
+
+- `/livez` returns HTTP status `200` as soon as the web server is running.
+- `/readyz` returns HTTP status `200` once PhotoPrism has finished initializing, and `503` before that.
+
+Query them on the local port inside the container rather than through your site URL, since a reverse proxy such as Traefik may not route requests to a container until it is reported as healthy. For example, add the following to the `photoprism` service in your `compose.yaml`:
+
+```yaml
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:2342/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+```
+
+Other services can then wait for PhotoPrism with `depends_on` and `condition: service_healthy`. Note that Docker's restart policy starts containers after a reboot without waiting for these conditions. If you have changed the port with `PHOTOPRISM_HTTP_PORT` or set a base URL path, adjust the URL accordingly. In Kubernetes, use `/livez` for the liveness probe and `/readyz` for the readiness probe.
+
 ## Viewing Logs
 
 You can run this command to watch the Docker [service logs](https://docs.docker.com/engine/logging/configure/), including the last 100 messages (omit `--tail=100` to see them all, and `-f` to output only the last logs without watching them):

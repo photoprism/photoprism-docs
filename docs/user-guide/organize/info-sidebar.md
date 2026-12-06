@@ -24,6 +24,8 @@ The sidebar includes the most frequently used metadata fields, as well as assign
 
 Clicking a chip will open the matching album or search results in a new tab, allowing you to browse the collection while staying in context.
 
+Web addresses in captions become clickable links. They are shown and linked without their query string, i.e. the part starting with `?`, which keeps tracking parameters out of them. Links that depend on it, such as a YouTube video link, therefore open the site's general page instead.
+
 ## Editing Metadata
 
 Click on a metadata field, such as *Caption*, to edit it. Some fields can be edited in place, while others open a dialog.

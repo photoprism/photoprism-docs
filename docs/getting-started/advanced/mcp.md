@@ -43,7 +43,7 @@ The permissions you approve and your account's permissions determine which pictu
 
 - *Photos* lets the agent search and view your pictures and videos with their details, such as labels, people, place names, camera, captions, and file names. Searching by location is part of searching pictures, as in the web app.
 - *Places* adds your place albums and the exact GPS coordinates of pictures.
-- *Albums*, *Folders*, *Moments*, and *Calendar* add the collections of that type.
+- *Albums* lets the agent list and view your albums; *Folders*, *Moments*, and *Calendar* add those collection types.
 - *People* and *Labels* let the agent list them.
 
 The agent never sees more than your account can see in the web app.

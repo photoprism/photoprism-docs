@@ -115,7 +115,7 @@ npx @modelcontextprotocol/inspector ./photoprism mcp serve
 
 ## Authorization
 
-The HTTP endpoint is available to admins in all editions, to users and viewers in PhotoPrism® Plus and Pro, to managers in PhotoPrism® Pro, and to API clients. Contributors, guests, and visitors cannot use it. Access tokens of API clients must include the `mcp` scope, plus the scope of each [library tool](#library-tools) they call; we recommend adding `read`, e.g. `mcp read photos albums people labels`, since a resource scope without `read` also permits changes through the REST API. Add `places` only if the client should receive the coordinates of pictures.
+The HTTP endpoint is available to admins in all editions, to users and viewers in PhotoPrism® Plus and Pro, to managers in PhotoPrism® Pro, and to API clients. Contributors, guests, and visitors cannot use it. Access tokens of API clients must include the `mcp` scope, plus the scope of each [library tool](#library-tools) they call; we recommend adding `read`, e.g. `mcp read photos albums people labels`, since a resource scope without `read` also permits changes through the REST API. In MCP, `places` covers collections of type state and the coordinates `get_media` returns; the REST API returns coordinates with `photos`.
 
 MCP is enabled by default for every account whose role may use it. Admins can turn it off for a single account in the user settings or with `photoprism users mod --mcp=false <username>` (`--mcp` turns it on again). Turning it off disconnects the account's apps and signs out its other sessions; it also applies to API clients that belong to the account.
 

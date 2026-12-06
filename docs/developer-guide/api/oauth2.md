@@ -80,16 +80,16 @@ Connecting apps is not available in [public mode](../../getting-started/config-o
 
 Request parameters:
 
-| Parameter               | Description                                                                                                                                                                                                                                   |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `response_type`         | Must be `code`                                                                                                                                                                                                                                |
-| `client_id`             | ID of a registered app client, or the URL of a client metadata document                                                                                                                                                                       |
-| `redirect_uri`          | One of the redirect URIs of the client, which must match exactly; for loopback addresses, the port may differ                                                                                                                                 |
-| `scope`                 | Space-separated scopes; `mcp` is always included, and apps may also request the library resources `photos`, `videos`, `albums`, `favorites`, `moments`, `calendar`, `folders`, `places`, `labels`, `people`, `cameras`, `lenses`, and `files` |
-| `state`                 | Value that the app uses to match the response to its request (recommended)                                                                                                                                                                    |
-| `code_challenge`        | Base64url-encoded SHA-256 hash of the code verifier (43 characters)                                                                                                                                                                           |
-| `code_challenge_method` | Must be `S256`                                                                                                                                                                                                                                |
-| `resource`              | Optional; if specified, it must be the URL of the [MCP endpoint](mcp.md), e.g. `https://photos.example.com/api/v1/mcp`                                                                                                                        |
+| Parameter               | Description                                                                                                                                                                                                                                     |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `response_type`         | Must be `code`                                                                                                                                                                                                                                  |
+| `client_id`             | ID of a registered app client, or the URL of a client metadata document                                                                                                                                                                         |
+| `redirect_uri`          | One of the redirect URIs of the client, which must match exactly; for loopback addresses, the port may differ                                                                                                                                   |
+| `scope`                 | Space-separated scopes; `mcp` is always included, and apps may also request library resources, of which the consent page offers those the MCP tools use: `photos`, `albums`, `folders`, `moments`, `calendar`, `places`, `labels`, and `people` |
+| `state`                 | Value that the app uses to match the response to its request (recommended)                                                                                                                                                                      |
+| `code_challenge`        | Base64url-encoded SHA-256 hash of the code verifier (43 characters)                                                                                                                                                                             |
+| `code_challenge_method` | Must be `S256`                                                                                                                                                                                                                                  |
+| `resource`              | Optional; if specified, it must be the URL of the [MCP endpoint](mcp.md), e.g. `https://photos.example.com/api/v1/mcp`                                                                                                                          |
 
 Redirect URIs must be HTTPS URLs, HTTP URLs on a loopback address such as `http://127.0.0.1:8765/callback`, with any port, or private-use URI schemes for native apps such as `app.example:/callback` ([RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-7.1)). Each parameter may only be specified once.
 
@@ -104,7 +104,7 @@ curl -X POST https://photos.example.com/api/v1/oauth/token \
   -d refresh_token=<refresh-token>
 ```
 
-Each response contains a new refresh token, which replaces the previous one. Apps should store it and use each refresh token only once, since presenting a refresh token that was already replaced disconnects the app. The connection also ends after 90 days without use, when the user disconnects the app, or when the account password changes.
+Each response contains a new refresh token, which replaces the previous one. Apps should store it and use each refresh token only once, since presenting a refresh token that was already replaced disconnects the app. The connection also ends after 90 days without use, when the user disconnects the app, or when the account's password or access settings change.
 
 ### Disconnecting Apps
 

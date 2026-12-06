@@ -24,14 +24,14 @@ These reference tools return the same information as the matching [`photoprism s
 
 ### Library Tools
 
-| Tool               | Inputs                                                                                                       | Returns                                                                             | Scope               |
-|--------------------|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|---------------------|
-| `search_media`     | `query`, `type`, `collection`, `person`, `taken_after`, `taken_before`, `order`, `limit`, `offset`, `detail` | Pictures and videos found with the web app's [search](search.md), in the same order | `photos`            |
-| `get_media`        | `uid`                                                                                                        | One picture or video with its details, files, labels, people, and albums            | `photos`            |
-| `list_collections` | `type`, `query`, `limit`, `offset`                                                                           | Albums, folders, moments, months, or states with their picture count and cover      | `albums` and others |
-| `get_collection`   | `uid`                                                                                                        | One album or other collection                                                       | `albums` and others |
-| `list_people`      | `query`, `limit`, `offset`                                                                                   | People with their picture count and cover                                           | `people`            |
-| `list_labels`      | `query`, `all`, `limit`, `offset`                                                                            | Labels with their picture count, categories, and the slug for the `label:` filter   | `labels`            |
+| Tool               | Inputs                                                                                                       | Returns                                                                                  | Scope               |
+|--------------------|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|---------------------|
+| `search_media`     | `query`, `type`, `collection`, `person`, `taken_after`, `taken_before`, `order`, `limit`, `offset`, `detail` | Pictures and videos found with the web app's [search](search.md), in the same order      | `photos`            |
+| `get_media`        | `uid`                                                                                                        | One picture or video with its details, files, labels, people, and albums (with `albums`) | `photos`            |
+| `list_collections` | `type`, `query`, `limit`, `offset`                                                                           | Albums, folders, moments, months, or states with their picture count and cover           | `albums` and others |
+| `get_collection`   | `uid`                                                                                                        | One album or other collection                                                            | `albums` and others |
+| `list_people`      | `query`, `limit`, `offset`                                                                                   | People with their picture count and cover                                                | `people`            |
+| `list_labels`      | `query`, `all`, `limit`, `offset`                                                                            | Labels with their picture count, categories, and the slug for the `label:` filter        | `labels`            |
 
 The library tools only return what the account sees in the web app: private and archived pictures follow its role, and private albums, hidden people, and private labels stay hidden from accounts that cannot see them. They cannot change anything.
 

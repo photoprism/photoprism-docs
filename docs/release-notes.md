@@ -8,6 +8,11 @@
 
 Our [preview builds](getting-started/updates.md#development-preview) give you early access to [additional features and enhancements](https://github.com/orgs/photoprism/projects/5) that will be part of the next stable release. Thank you to everyone who [supports us as a member](https://www.photoprism.app/editions/#compare), contributes [pull requests](https://docs.photoprism.app/developer-guide/pull-requests/), or helps us [test the changes](https://github.com/photoprism/photoprism/issues?q=is%3Aissue%20state%3Aopen%20label%3Aplease-test)! [Learn more ›](getting-started/updates.md#development-preview)
 
+Upgrade Notes
+
+- [API requests that perform an action disabled in *Settings*, such as *Delete*, *Archive*, *Share*, or *Edit*, receive a 403 error.](https://docs.photoprism.app/user-guide/settings/general/) Apps that hide these actions based on the feature settings are not affected. To delete hidden pictures permanently while *Archive* is disabled, the batch delete request accepts an optional `state` field with the value `hidden`; without it, archived pictures are deleted as before.
+- [At most two uploads are processed at the same time by default.](https://github.com/photoprism/photoprism/issues/5979) Further uploads wait for a free slot, so clients should allow a longer timeout when processing an upload and retry it if a proxy ends the request. Admins can change the limit with `PHOTOPRISM_UPLOAD_WORKERS`, and `-1` disables it.
+
 What's new?
 
 - AI: [Fixed `vision run` and `vision reset` skipping pictures beyond the first 100,000](https://github.com/photoprism/photoprism/issues/5954)

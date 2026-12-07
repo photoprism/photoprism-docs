@@ -84,6 +84,8 @@ The same applies to low-power desktop and mini PC processors, which Intel typica
 
 If PhotoPrism and MariaDB run in a virtual machine, they can only use the CPU cores and memory assigned to it. Other virtual machines on the same host, for example one that provides a network share for your originals, compete for the same resources. Check how many cores and how much memory are assigned to the virtual machine running PhotoPrism, and increase them if possible.
 
+In our [preview builds](../updates.md#development-preview), PhotoPrism also takes the CPU and memory limits of its container into account, for example `cpus` and `mem_limit` in a Docker Compose file or `limits` in Kubernetes, and derives the number of workers and threads, its low-memory mode, and its caches from them instead of from the host.
+
 ## Face Recognition ##
 
 After indexing a large library for the first time, face recognition continues in the background to cluster, match, and update detected faces. With hundreds of thousands of faces, this can take several hours, and the logs only show progress messages such as `faces: matched 90,500 markers` every 15 minutes or so.

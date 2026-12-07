@@ -122,14 +122,14 @@ Detection and embedding always run together, so one schedule covers both.
 
 ### Detection Settings
 
-| Environment Variable             | CLI Flag                | Default                                                         | Description                                                                               |
-|----------------------------------|-------------------------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| PHOTOPRISM_FACE_DETECTOR         | --face-detector         | yunet                                                           | face detection model `NAME` (auto, yunet, none), derived from the face model unless named |
-| PHOTOPRISM_FACE_DETECTOR_THREADS | --face-detector-threads | auto                                                            | face detection thread `COUNT` per indexing worker, derived from the CPU cores when unset  |
-| PHOTOPRISM_FACE_SIZE             | --face-size             | 25                                                              | minimum size of faces in `PIXELS` (10-10000)                                              |
-| PHOTOPRISM_FACE_SIZE_RETRY       | --face-size-retry       | 10 (20 where a crop can reach no further than 1920, off at 720) | minimum size of faces in `PIXELS` when a picture would otherwise have none, -1 to disable |
-| PHOTOPRISM_FACE_SCORE            | --face-score            | 65                                                              | minimum face `QUALITY` score (1-100; -1 to disable), calibrated per detector when unset   |
-| PHOTOPRISM_FACE_OVERLAP          | --face-overlap          | 42                                                              | face area overlap threshold in `PERCENT` (1-100)                                          |
+| Environment Variable             | CLI Flag                | Default                                                         | Description                                                                                                              |
+|----------------------------------|-------------------------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_FACE_DETECTOR         | --face-detector         | yunet                                                           | face detection model `NAME` (auto, yunet, none), derived from the face model unless named                                |
+| PHOTOPRISM_FACE_DETECTOR_THREADS | --face-detector-threads | auto                                                            | intra-op thread `COUNT` of the shared face detection session, derived from the CPU cores and indexing workers when unset |
+| PHOTOPRISM_FACE_SIZE             | --face-size             | 25                                                              | minimum size of faces in `PIXELS` (10-10000)                                                                             |
+| PHOTOPRISM_FACE_SIZE_RETRY       | --face-size-retry       | 10 (20 where a crop can reach no further than 1920, off at 720) | minimum size of faces in `PIXELS` when a picture would otherwise have none, -1 to disable                                |
+| PHOTOPRISM_FACE_SCORE            | --face-score            | 65                                                              | minimum face `QUALITY` score (1-100; -1 to disable), calibrated per detector when unset                                  |
+| PHOTOPRISM_FACE_OVERLAP          | --face-overlap          | 42                                                              | face area overlap threshold in `PERCENT` (1-100)                                                                         |
 
 [`PHOTOPRISM_FACE_SCORE`](#detection-settings) replaces the calibrated cutoff rather than being applied after it, so it can loosen detection as well as tighten it. The cutoff lives in the inference session, so a lower value genuinely admits detections the detector would otherwise never emit. It exists for calibration work; leave it unset unless you are measuring something.
 
@@ -152,7 +152,7 @@ The size floor is lower than `PHOTOPRISM_FACE_SIZE` on purpose: a marker's size 
 | PHOTOPRISM_FACE_MODEL_THREADS | --face-model-threads | auto    | face embedding thread `COUNT`, derived from the CPU cores when unset                   |
 
 !!! info ""
-    `PHOTOPRISM_FACE_ENGINE_THREADS` is **deprecated** and set both thread counts at once. They derive different defaults because detection runs one session per indexing worker while embedding runs a single shared session, so a value that suits one does not suit the other.
+    `PHOTOPRISM_FACE_ENGINE_THREADS` is **deprecated** and set both thread counts at once. They derive different defaults: detections of all indexing workers run concurrently on one shared session, so its default divides the CPU cores by the number of indexing workers, while the shared embedding session uses half the CPU cores, so a value that suits one does not suit the other.
 
 `detect` is no longer accepted as a spelling of `auto` for either `PHOTOPRISM_FACE_MODEL` or `PHOTOPRISM_FACE_DETECTOR`. A configuration that still sets it is reported once and then applied as a request to derive the value; for `PHOTOPRISM_FACE_MODEL` it additionally stops the detected name being recorded, so correct it in `options.yml` to avoid re-detecting on every start.
 

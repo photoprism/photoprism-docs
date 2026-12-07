@@ -41,7 +41,7 @@ The `cuda` image also allows [hardware video transcoding](../../getting-started/
 
 How much faster indexing gets depends on your GPU **and** your CPU. With an NVIDIA GeForce RTX 4060, indexing a library of about 2,400 photos was 1.8 times faster than with an Intel Core i7-14700 alone, with identical results. An entry-level card such as an NVIDIA T400 ran the AI models no faster than a recent CPU.
 
-During indexing, PhotoPrism used up to about 6 GB of GPU memory on the RTX 4060. If you also run [Ollama](using-ollama.md) on the same card, it may not have enough memory left for its model, so consider reducing the number of [index workers](../../getting-started/config-options.md#indexing).
+During indexing, PhotoPrism used up to about 6 GB of GPU memory on the RTX 4060. If you also run [Ollama](using-ollama.md) on the same card, it may not have enough memory left for its model, so consider reducing the number of [index workers](../../getting-started/config-options.md#indexing). In our [preview builds](../../getting-started/updates.md#development-preview), runs that fail because the GPU has no memory left are repeated on the CPU, so indexing still completes, only more slowly.
 
 [Learn more ›](../../developer-guide/vision/gpu-acceleration.md)
 

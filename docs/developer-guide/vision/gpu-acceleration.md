@@ -45,6 +45,8 @@ With the regular images, `PHOTOPRISM_INIT: "onnxruntime-gpu"` installs the GPU b
 
 When a model is loaded, PhotoPrism logs a `loading <model> on the <provider>` line naming the execution provider. If the CUDA provider cannot be used, for example because no GPU is assigned to the container or the driver is too old, PhotoPrism logs one warning that the execution provider is unavailable and runs inference on the CPU instead. It does not switch to the GPU later on its own; restart PhotoPrism after fixing the cause.
 
+If a single run fails on a model that is loaded on the GPU, for example because another process is using the GPU memory, PhotoPrism repeats that run on the CPU, so labels, NSFW checks and faces are still computed. It logs a warning naming the GPU error at most once per minute per model, and the next run tries the GPU again.
+
 ## Performance
 
 How much a GPU helps depends on the GPU **and** the CPU it is compared with. Measured with a `preview-cuda` build in October 2026, on a library with 2,414 photos and 283 videos:
@@ -60,4 +62,4 @@ The results were identical with and without the GPU. An entry-level NVIDIA T400 
 
 ## Memory
 
-GPU memory use grows with the number of [index workers](../../getting-started/config-options.md#indexing) running inference at the same time: with 14 workers, PhotoPrism used about 6 GB of VRAM on the RTX 4060, and about 2.3 GB during a single `vision run`. If Ollama shares the GPU, reduce the number of index workers or use a card with more memory.
+Runs of the same model overlap when several [index workers](../../getting-started/config-options.md#indexing) need it, and each model runs at most four inferences on the GPU at the same time. The memory a model keeps on the GPU follows the most runs it has executed at once, so the limit keeps it bounded however many workers you configure. Measured on the RTX 4060 with 14 workers and 347 photos, indexing used about 2 GB of VRAM; in October, a larger library with videos used up to about 6 GB, and a single `vision run` about 2.3 GB. If Ollama or another PhotoPrism instance shares the GPU and memory runs out, the affected runs are repeated on the CPU (see above), which is slower but keeps indexing complete; reduce the number of index workers or use a card with more memory to avoid it.

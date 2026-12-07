@@ -376,6 +376,8 @@ services:
 
 A CPU limit, on the other hand, is detected automatically by the Go runtime. You do not need to set `GOMAXPROCS`, but you should [reduce the number of indexing workers](config-options.md#indexing) to match the limit, since their default depends on the number of CPU cores.
 
+In our [preview builds](updates.md#development-preview), PhotoPrism detects a container memory limit and sets the Go runtime's memory limit to 90% of it unless you set `GOMEMLIMIT` yourself (`GOMEMLIMIT=off` disables it). The default number of indexing workers and other CPU-based defaults also follow a CPU limit.
+
 [View System Requirements ›](index.md#system-requirements){ class="pr-3 block-xs" } [Get Performance Tips ›](troubleshooting/performance.md#troubleshooting)
 
 ### Why does PhotoPrism always consume 100% of CPU when the background worker is running?

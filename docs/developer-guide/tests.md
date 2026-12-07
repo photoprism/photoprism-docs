@@ -12,7 +12,7 @@ The following `make` targets are currently defined for tests:
 - `test`: Executes all Go (`/pkg`, `/internal`, and the `internal` packages of the editions), JavaScript (`frontend/tests`), and shell script unit tests on SQLite, with a 20 min timeout per Go package
 - `test-go`, `test-js`: Run the Go or JavaScript unit tests on their own
 - `test-integration`: Same as `test-go`, plus the `integration` build tag for the Insta360 stacking, import, and reconciliation matrices
-- `test-short`: Executes only fast Go tests with a 5 min timeout
+- `test-short`: Executes only fast Go tests with a 10 min timeout per package
 - `test-race`: Same as `test-go` but with the race condition detector enabled (much slower) and a 60 min timeout
 - `test-coverage`: Same as `test-go` but creates a *coverage.txt* file and a human-readable *coverage.html* report; timeout is elevated to 30 min
 - `test-mariadb`: Runs the Go tests against a MariaDB instance instead of SQLite
@@ -41,6 +41,17 @@ The library is loaded at startup instead of being linked into the binary, and th
 Go comes with a cool testing framework, it allows you to write test code using the same language, without needing to learn any library or test engine. [Go advanced testing tips & tricks](https://medium.com/@povilasve/go-advanced-tips-tricks-a872503ac859) contains a lot of useful information. We only import [testify/assert](https://github.com/stretchr/testify/tree/master/assert) to save a few lines for common assertions.
 
 Todo: Use a SQL mock driver to test database interactions, for example https://github.com/DATA-DOG/go-sqlmock.
+
+#### Shared Test Data ####
+
+Tests that use the database share the fixtures defined in [`internal/entity/*_fixtures.go`](https://github.com/photoprism/photoprism/tree/develop/internal/entity), and other tests in the same package may add rows while they run. Tests must therefore pass in any order and no matter how many other rows exist:
+
+- Do not assert on the total number of rows in a shared table, or on a result that includes all of them. Nobody can tell whether an extra row comes from a new fixture or from another test, so a test that fails on one reports a regression where there is none. If a test expects an exact number, filter first, for example by UID or by values no other row has, such as an uncommon name or specific GPS coordinates.
+- A test may change, delete, or leave behind rows it created itself.
+- A test that changes or deletes a shared fixture row must restore it. Register the restore with `t.Cleanup` before the assertions, and use `entity.UnscopedDb()` so that soft-deleted rows are found as well.
+- Check new or changed tests both on their own with `go test -run <Name>` and in random order with `go test -shuffle=on -count=1` in the package directory.
+
+Keep an eye on the runtime as well: a few seconds more for a package is noise, but a change that makes the same tests noticeably slower, for example 444 s instead of 383 s, needs to be addressed before it is merged.
 
 ### Slow Tests ###
 

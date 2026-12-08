@@ -25,7 +25,7 @@ Disabled sections do not appear in the main navigation.
     - *Logs* also hides the *Errors* page.
     - *Services* does not stop sync and share jobs that are already set up. *People* does not stop face recognition; to stop it, use the *Disable Faces* setting.
     - The *People* start page only requires the *People* switch, and *Approve* in *Review* is available even if *Albums* is disabled.
-    - While *Archive* is disabled and *Delete* is enabled, users who may delete pictures can delete them pictures from *Library > Hidden*.
+    - While *Archive* is disabled and *Delete* is enabled, users who may delete pictures can delete them from *Library > Hidden*.
 
 #### :material-bookmark: Albums ####
 When disabled, there is no *Albums* section for manually browsing and organizing pictures.

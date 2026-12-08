@@ -13,6 +13,20 @@ You can change the *theme* and *language* of the user interface and define a *st
 To make PhotoPrism suit your individual needs, the following sections and features can be enabled or disabled.
 Disabled sections do not appear in the main navigation.
 
+!!! tip "Preview Builds"
+    In our [preview builds](../../getting-started/updates.md#development-preview), each switch's description in the web interface says exactly what it shows or allows:
+
+    - Switches for sections, such as *Albums*, *Folders*, *Media*, *Calendar*, *Moments* and *Library*, remove the section from the navigation.
+    - *Delete*, *Archive*, *Share*, *Edit* and *Batch Edit* are also checked by the server, so apps and other API clients cannot perform these actions while they are disabled. Existing share links keep working and can still be deleted. *Delete* does not cover WebDAV; use [read-only mode](../../getting-started/config-options.md#feature-flags) if you do not want files to be changed at all.
+    - The other switches only change what the web interface shows.
+    - *Edit* covers picture details such as title, description, date and location. Labels, people, albums and the private flag can still be changed.
+    - *Favorites* also hides every control that marks a picture as a favorite, such as the star on cards and the switch in the *Edit* dialog. Stars on albums, labels and people remain.
+    - *Labels* and *Places* also hide labels, locations and maps on cards, in the sidebar and in the *Edit* dialog. *Places* is not a privacy setting: locations remain available to apps.
+    - *Logs* also hides the *Errors* page.
+    - *Services* does not stop sync and share jobs that are already set up. *People* does not stop face recognition; to stop it, use the *Disable Faces* setting.
+    - The *People* start page only requires the *People* switch, and *Approve* in *Review* is available even if *Albums* is disabled.
+    - While *Archive* is disabled and *Delete* is enabled, users who may delete pictures can delete them pictures from *Library > Hidden*.
+
 #### :material-bookmark: Albums ####
 When disabled, there is no *Albums* section for manually browsing and organizing pictures.
 

@@ -37,6 +37,7 @@ The following overview shows the name, dimensions, and aspect ratio for each thu
 | fit_720   | 720   | 720    | Preserved    | Always    | SD TV, Mobile     |
 | tile_1080 | 1080  | 1080   | 1:1          | Optional  | Instagram         |
 | fit_1280  | 1280  | 1024   | Preserved    | On-Demand | HD TV, SXGA       |
+| cover     | 1500  | 500    | 3:1          | Optional  | Album Headers     |
 | fit_1600  | 1600  | 900    | Preserved    | Optional  | Social Media      |
 | fit_1920  | 1920  | 1200   | Preserved    | On-Demand | Full HD           |
 | fit_2048  | 2048  | 2048   | Preserved    | Optional  | DCI 2K, Tablets   |

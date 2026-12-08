@@ -119,6 +119,7 @@ The following overview shows the name, dimensions, and aspect ratio for each thu
 | fit_720   | 720   | 720    | Preserved    | Always    | SD TV, Mobile     |
 | tile_1080 | 1080  | 1080   | 1:1          | Optional  | Instagram         |
 | fit_1280  | 1280  | 1024   | Preserved    | On-Demand | HD TV, SXGA       |
+| cover     | 1500  | 500    | 3:1          | Optional  | Album Headers     |
 | fit_1600  | 1600  | 900    | Preserved    | Optional  | Social Media      |
 | fit_1920  | 1920  | 1200   | Preserved    | On-Demand | Full HD           |
 | fit_2048  | 2048  | 2048   | Preserved    | Optional  | DCI 2K, Tablets   |
@@ -130,6 +131,8 @@ The following overview shows the name, dimensions, and aspect ratio for each thu
 | fit_15360 | 15360 | 8640   | Preserved    | On-Demand | 16K UHD           |
 
 ↪ [`internal/thumb/sizes.go`](https://github.com/photoprism/photoprism/blob/develop/internal/thumb/sizes.go)
+
+The `cover` size is a centered 3:1 crop for album headers, encoded as WebP. Its dimensions follow the picture: up to 1500x500, never enlarged, so smaller or narrower pictures get a smaller cover. It is never generated during indexing; the first request renders it from the smallest cached `fit_*` thumbnail that is large enough, from the original if [uncached thumbnails](../../getting-started/config-options.md#preview-images) are enabled, or otherwise in the size the largest cached thumbnail allows, and caches it.
 
 !!! example ""
     Generated thumbnail files are stored in the `storage/cache/thumbnails` folder, where the path and file name depend on the [thumbnail size](../media/thumbnails.md#standard-sizes) and original file hash. [Learn more ›](../media/thumbnails.md)
@@ -173,4 +176,4 @@ Albums and labels include a `Thumb` field that holds the file hash of their cove
 
 The album and label cover endpoints return a generic placeholder icon when a cover file is assigned, and resolve a cover by search only for albums and labels that have none. Folders have no `Thumb` field, so their covers are always requested from the folder endpoint.
 
-Since covers are displayed as tiles, they are limited to `fit_720`, and cropped sizes to `tile_500`, with larger requests reduced accordingly. Cover images are always served inline.
+Since covers are displayed as tiles, they are limited to `fit_720`, and cropped sizes to `tile_500`, with larger requests reduced accordingly. The album endpoint is the exception for the `cover` size, which it serves as is for album headers, and answers with a wide placeholder when an album has nothing to show. Cover images are always served inline.

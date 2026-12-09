@@ -64,3 +64,6 @@ Then
 4. Click :material-delete:
 
      ![Screenshot](img/share-delete-2-2503.jpg){ class="shadow" }
+
+!!! info ""
+    A deleted link can no longer be used to open the shared content. It does not end sessions that visitors have already started, since a session may include other albums that remain shared. These sessions expire according to the [session settings](../../getting-started/config-options.md#authentication), and visitors can end them at any time by clicking :material-power:. Admins can also view and delete active sessions under [*Settings > Users > Sessions*](../users/index.md#managing-sessions) in [PhotoPrism® Plus](https://www.photoprism.app/editions/#compare) and Pro, or with the [`photoprism auth`](../users/cli.md#session-management) command in all editions.

@@ -87,7 +87,7 @@ To block all sign-ins and credentials of an account, set its authentication prov
 | [Client credentials](client-credentials.md#client-credentials) of the account    | Accepted within their scope    | Refused                         |
 | [Connected apps](../settings/account.md#connected-apps)                          | Refused                        | Refused                         |
 
-Disabling login has no effect on super admins: to block a super admin account, set its provider to `none` or remove its super admin status first.
+Disabling login does not block super admins, so that they cannot be locked out by mistake: to block a super admin account, set its provider to `none` or remove its super admin status first. Once super admin status is removed, the account's login setting applies again, so an account whose login was disabled before cannot sign in from then on.
 
 Either change also ends the sessions of the account and disconnects its apps, while its app passwords and client credentials are kept. If you enable login again with `--no-login=false` or change the provider back with `--auth=local`, they are accepted again, whereas users have to sign in and connect their apps again. [Access tokens](client-credentials.md#access-tokens) that do not belong to an account are not affected by either option, and share links created by the account keep working until they expire or are deleted. As with other changes made through the CLI, a running instance applies them once its [session cache](#session-management) expires.
 

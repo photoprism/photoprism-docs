@@ -20,7 +20,7 @@ Usernames of new accounts may only contain standard ASCII characters, so accente
 
 The *MCP* switch next to *WebDAV* controls whether an account can use [MCP](../../developer-guide/api/mcp.md#authorization) to let AI assistants search and browse the library. It is on by default for roles that may use MCP, and has no effect if MCP is [disabled for all users](../../getting-started/config-options.md#feature-flags).
 
-Only [super admins](roles.md#admin) can change the [authentication provider](cli.md#command-options) of another account through the web interface. Their own account is excluded so that they do not accidentally lock themselves out, for example by setting the provider to `none`.
+Only [super admins](roles.md#admin) can change the [authentication provider](cli.md#command-options) of another account through the web interface. Their own account is excluded so that they do not accidentally lock themselves out, for example by setting the provider to `none`. Setting the provider to `none` blocks all sign-ins and credentials of an account, including its app passwords and client credentials, whereas [disabling login](cli.md#disabling-login-vs-provider-none) keeps client credentials and WebDAV sync with app passwords available.
 
 ## Changing Passwords
 

@@ -74,6 +74,25 @@ The `users add` and `users mod` commands support these flags to set or change ac
 
 Accounts for which login is disabled with `--no-login` cannot be used to sign in to the user interface or to authenticate requests to the [REST API](../../developer-guide/api/index.md), not even with an [app password](client-credentials.md#app-passwords). Combined with `--webdav`, they remain available for [WebDAV](../sync/webdav.md) sync with app passwords that have the `webdav` [scope](client-credentials.md#authorization-scopes). Applications that need to read from the REST API without a user login can use an [access token](client-credentials.md#access-tokens) or [client credentials](client-credentials.md#client-credentials).
 
+#### Disabling Login vs. Provider None
+
+To block all sign-ins and credentials of an account, set its authentication provider to `none` with `--auth=none` instead; only the value `none` has this effect. The following table compares both options for an account that signs in with a local password:
+
+| Credential                                                                       | Login disabled (`--no-login`)  | Provider `none` (`--auth=none`) |
+|----------------------------------------------------------------------------------|--------------------------------|---------------------------------|
+| Password login to the user interface and the REST API                            | Refused                        | Refused                         |
+| Password login for WebDAV                                                        | Refused                        | Refused                         |
+| [App passwords](client-credentials.md#app-passwords) for the REST API            | Refused                        | Refused                         |
+| [App passwords](client-credentials.md#app-passwords) for WebDAV (`webdav` scope) | Accepted, if WebDAV is enabled | Refused                         |
+| [Client credentials](client-credentials.md#client-credentials) of the account    | Accepted within their scope    | Refused                         |
+| [Connected apps](../settings/account.md#connected-apps)                          | Refused                        | Refused                         |
+
+Disabling login has no effect on super admins: to block a super admin account, set its provider to `none` or remove its super admin status first.
+
+Either change also ends the sessions of the account and disconnects its apps, while its app passwords and client credentials are kept. If you enable login again with `--no-login=false` or change the provider back with `--auth=local`, they are accepted again, whereas users have to sign in and connect their apps again. [Access tokens](client-credentials.md#access-tokens) that do not belong to an account are not affected by either option, and share links created by the account keep working until they expire or are deleted. As with other changes made through the CLI, a running instance applies them once its [session cache](#session-management) expires.
+
+For accounts that sign in with OpenID Connect, setting the provider to `none` is also how you [release the Subject ID](../../getting-started/advanced/openid-connect.md#deleting-accounts) before deleting an account.
+
 ### Creating a New Account
 
 The `photoprism users add` command creates a new user account or offers to **restore a previously deleted account** with the same *username* if it exists. For example, you can run the following to add a new admin account with the username "bob" and the password "mysecret":

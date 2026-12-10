@@ -91,6 +91,8 @@ Disabling login has no effect on super admins: to block a super admin account, s
 
 Either change also ends the sessions of the account and disconnects its apps, while its app passwords and client credentials are kept. If you enable login again with `--no-login=false` or change the provider back with `--auth=local`, they are accepted again, whereas users have to sign in and connect their apps again. [Access tokens](client-credentials.md#access-tokens) that do not belong to an account are not affected by either option, and share links created by the account keep working until they expire or are deleted. As with other changes made through the CLI, a running instance applies them once its [session cache](#session-management) expires.
 
+An account keeps the provider stored for it, including one that the edition you run does not support, for example `ldap` after switching to the Community Edition. Such an account cannot sign in with its password, while its existing sessions, connected apps, app passwords and client credentials keep working, so set its provider to `none` if it should be blocked.
+
 For accounts that sign in with OpenID Connect, setting the provider to `none` is also how you [release the Subject ID](../../getting-started/advanced/openid-connect.md#deleting-accounts) before deleting an account.
 
 ### Creating a New Account

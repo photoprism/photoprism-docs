@@ -4,6 +4,8 @@ Secret links make it easy to share [manually created albums](../organize/albums.
 
 When you share an album, pictures marked as private will not be visible to others. They can view and download the non-private pictures, but they cannot modify them or their metadata.
 
+Links belong to the shared content, not to the account that created them: they keep working until they expire or are deleted, whatever happens to that account.
+
 ![Screenshot](img/link-card-2503.jpg){ class="shadow" }
 
 !!! info ""

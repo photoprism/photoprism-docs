@@ -1,6 +1,6 @@
 # Vulnerability Disclosure Guidelines
 
-Visit [**photoprism.app/security-policy**](https://www.photoprism.app/security-policy/) to learn more about our security policy, responsible disclosure, and how you can report issues as a business or organization.
+Visit [**photoprism.app/security-policy**](https://www.photoprism.app/security-policy/) to learn more about our security policy, responsible disclosure, and how you can report issues as a business or organization. Please write your report in English or German, so that we can review it accurately.
 
 That page states the terms and is authoritative if anything here appears to differ. The sections below explain the reasoning behind three of them, since they are the ones that most often come up.
 

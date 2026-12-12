@@ -22,7 +22,7 @@ The `photoprism database transfer` command copies your existing SQLite index to 
 
 Once you have checked that your pictures, albums, and accounts are complete, you may delete the `index.db` file and other files starting with `index.db` from the `storage` folder, as they are no longer up to date.
 
-The target database must be empty. If PhotoPrism has already been started with it, the command refuses to run unless you pass `--force`, which replaces its data. If the transfer fails, the target is emptied again, so you can fix the cause and run the command once more. If the database server rejects large statements, lower the number of rows copied per statement with `--batch`, e.g. `--batch 100`.
+The target database must be empty. If PhotoPrism has already been started with it, the command refuses to run unless you pass `--force`, which replaces its data. If the transfer fails, the command tries to empty the target again, so you can fix the cause and run it once more; if it was interrupted, for example because the container was stopped, run it again with `--force`. Switch to the new database only after the command has reported the number of rows copied, and keep your previous database until you have checked the result. If the database server rejects large statements, lower the number of rows copied per statement with `--batch`, e.g. `--batch 100`.
 
 ## Example Configuration
 

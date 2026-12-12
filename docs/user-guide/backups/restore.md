@@ -32,6 +32,8 @@ Restoring the database also restores user accounts, passwords, sessions, and oth
 
 Before replacing an existing index with `-f`, we recommend testing the backup file, for example by restoring it on a separate test instance.
 
+A backup can only be restored into the same kind of database it was created from, e.g. a SQLite backup into SQLite. To move your index to another kind of database, use the [`database transfer` command](../../getting-started/advanced/migrations/sqlite-to-mariadb.md) instead.
+
 !!! tldr ""
     Note that our examples use the new `docker compose` command by default. If your server does not yet support it, you can still use `docker-compose` or alternatively `podman-compose` on Red Hat-compatible distributions.
 

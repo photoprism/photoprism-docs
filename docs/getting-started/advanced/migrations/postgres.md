@@ -121,7 +121,7 @@ The `photoprism database transfer` command copies an existing MariaDB or SQLite 
 
 5. Change the `PHOTOPRISM_DATABASE_*` settings of the `photoprism` service to the PostgreSQL values shown [above](#setting-up-a-new-instance), and start it again with `docker compose up -d`.
 
-The target database must be empty. If PhotoPrism has already been started with it, the command refuses to run unless you pass `--force`, which replaces its data. If the transfer fails, the target is emptied again, so you can fix the cause and run the command once more. If the target server rejects large statements, lower the number of rows copied per statement with `--batch`, e.g. `--batch 100`.
+The target database must be empty. If PhotoPrism has already been started with it, the command refuses to run unless you pass `--force`, which replaces its data. If the transfer fails, the command tries to empty the target again, so you can fix the cause and run it once more; if it was interrupted, for example because the container was stopped, run it again with `--force`. Switch to the new database only after the command has reported the number of rows copied, and keep your previous database until you have checked the result. If the target server rejects large statements, lower the number of rows copied per statement with `--batch`, e.g. `--batch 100`.
 
 Instead of moving your index, you can also set up a new instance as shown above and index your originals. Photo edits that PhotoPrism has saved to [YAML sidecar files](../../../user-guide/backups/export.md#photo-backups) are restored automatically, and [album backups](../../../user-guide/backups/export.md#album-backups) can be restored with `photoprism restore -a`.
 

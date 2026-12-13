@@ -63,6 +63,15 @@ Ideally, the amount of RAM should match the number of physical CPU cores. If not
 
 Also ensure that your server has [at least 4 GB of swap](docker.md#adding-swap) configured and avoid setting a [hard memory limit](../faq.md#why-is-my-configured-memory-limit-exceeded-when-indexing-even-though-photoprism-doesnt-actually-seem-to-use-that-much-memory) as this can cause unexpected restarts when the indexer temporarily needs more memory to process large files. If you set one anyway, also set [`GOMEMLIMIT`](../faq.md#why-is-my-configured-memory-limit-exceeded-when-indexing-even-though-photoprism-doesnt-actually-seem-to-use-that-much-memory) slightly below it. Indexing RAW images and high-resolution panoramas may require additional [swap space](docker.md#adding-swap) and/or physical memory beyond the [recommended minimum](../index.md#system-requirements).
 
+If memory is very limited, you can also add `MALLOC_MMAP_THRESHOLD_` to the `environment` section of the `photoprism` service, for example with a value of `131072` (128 KB). It makes the memory allocator return larger blocks to the operating system as soon as they are released, which can lower peak memory usage after processing large images by roughly 5 to 15 percent. In return, indexing uses more system CPU time and may take slightly longer, so we only recommend it for devices that would otherwise run out of memory:
+
+```yaml
+services:
+  photoprism:
+    environment:
+      MALLOC_MMAP_THRESHOLD_: "131072"
+```
+
 !!! note ""
     Face detection and recognition as well as indexing and conversion of RAW images are disabled on systems with 1 GB or less memory. We take no responsibility
     for instability or performance problems if your device does not meet the requirements.

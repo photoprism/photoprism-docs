@@ -31,6 +31,27 @@ You can use the following config options to specify the URL of an external CDN a
     shown in the [config reference](config-options.md#web-server). Publicly cacheable content can be
     served by a CDN or caching proxy without accessing your instance if it is already cached.
 
+## Cross-Origin Requests
+
+Browsers only let a script read responses from another origin, i.e. another scheme, host, or port, if that server allows it with [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) headers. PhotoPrism adds the headers static assets need when they are served through a CDN. For the API, you can use the following config options, for example if you develop a web app on another origin that uses the PhotoPrism API:
+
+| Environment             | CLI Flag       | Default                                                                               | Description                                                                                 |
+|-------------------------|----------------|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| PHOTOPRISM_CORS_ORIGIN  | --cors-origin  |                                                                                       | origin `URL` allowed to make cross-origin requests (leave blank to disable, * to allow all) |
+| PHOTOPRISM_CORS_HEADERS | --cors-headers | Accept, Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location | one or more `HEADERS` that browsers should see when performing a cross-origin request       |
+| PHOTOPRISM_CORS_METHODS | --cors-methods | GET, HEAD, OPTIONS                                                                    | one or more `METHODS` that may be used when performing a cross-origin request               |
+
+`PHOTOPRISM_CORS_ORIGIN` accepts the following values:
+
+- **Empty (default):** no CORS headers are added to API responses, so only the web interface served by your instance can read them.
+- **An origin**, e.g. `https://app.example.com`: scripts on this origin may send requests to the API and read the responses. Specify the scheme, the host and, if it is not the default, the port, without a path or a trailing slash, since browsers compare the value exactly.
+- **`*`:** scripts on any website may send requests to the API and read the responses. Only use it if this is really what you want, e.g. in a test environment, and specify an origin otherwise.
+- **`null`:** this is not a wildcard, but the origin browsers send for pages that do not have one of their own, such as local files, sandboxed frames, and `data:` URLs. Since any such page matches it, we recommend not using `null`.
+
+CORS headers do not grant access by themselves: a script still needs valid credentials, e.g. an [access token](../developer-guide/api/auth.md) in a request header, which must also be allowed with `PHOTOPRISM_CORS_HEADERS`.
+
+In our [preview builds](updates.md#development-preview), `PHOTOPRISM_CORS_HEADERS` lists the request headers that cross-origin requests may send, with `Accept, Range` as default, e.g. add `Authorization, Content-Type, X-Auth-Token` for API clients. The response headers that scripts on the allowed origin may read are configured with the new `PHOTOPRISM_CORS_EXPOSE` option, which defaults to `Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location`.
+
 ## CDN Providers
 
 ### bunny.net

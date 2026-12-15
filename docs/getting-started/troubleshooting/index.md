@@ -287,6 +287,7 @@ In case the application logs do not contain anything helpful:
 - [ ] Your [*storage* folder is not writable or mounted read-only](docker.md#file-permissions) (change [permissions](docker.md#file-permissions))
 - [ ] Your [cache *storage* folder](../docker-compose.md#photoprismstorage) is not accessible, has been renamed, or was [not mounted on a permanent volume](../advanced/docker-volumes.md#storage-folder), so the [cached thumbnails](../../user-guide/backups/folders.md#thumbnails) have been lost after a restart (run the `photoprism thumbs` command [in a terminal](../docker-compose.md#command-line-interface) to regenerate them after fixing this)
 - [ ] Originals or thumbnail files were deleted manually, for example to free up disk space
+- [ ] The JPEG preview that PhotoPrism created for a RAW, HEIC, or other non-JPEG file is damaged, e.g. because the disk was full or the conversion was interrupted: existing previews are reused, so run `photoprism convert --force` with the subfolder [in a terminal](../docker-compose.md#command-line-interface) to recreate them, and then `photoprism index --force` with the same subfolder to rescan it (only previews in the *sidecar* folder are replaced, never JPEG files next to your originals)
 - [ ] Files cannot be opened, e.g. because the file system permissions have been changed
 - [ ] Files are stored on an unreliable device such as a USB flash drive or a shared network folder
 - [ ] Some thumbnails could not be created because you didn't [configure at least 4 GB of swap](docker.md#adding-swap)

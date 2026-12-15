@@ -154,6 +154,19 @@ It would probably also hurt indexing performance and image quality if PhotoPrism
 
 As a result, this option is ignored when generating JPEG files with these converters. Whether RawTherapee or the libheif decoder are used depends on additional settings such as `PHOTOPRISM_DARKTABLE_BLACKLIST`, `PHOTOPRISM_DISABLE_DARKTABLE`, `PHOTOPRISM_RAWTHERAPEE_BLACKLIST`, and `PHOTOPRISM_DISABLE_RAWTHERAPEE`.
 
+### Damaged JPEG Previews
+
+When PhotoPrism converts RAW, HEIC, or other files that browsers cannot display, it stores the generated JPEG preview in the *sidecar* folder. To avoid repeating slow conversions, an existing preview is reused whenever the file is indexed again, including a complete rescan, without checking it again. If a preview was damaged, for example because the disk was full or the conversion was interrupted, the picture may remain hidden or show broken thumbnails until the preview is recreated.
+
+To recreate the previews of a folder, run the following commands [in a terminal](getting-started/docker-compose.md#command-line-interface), replacing `2024/vacation` with the subfolder of your *originals* folder that contains the affected files:
+
+```bash
+docker compose exec photoprism photoprism convert --force 2024/vacation
+docker compose exec photoprism photoprism index --force 2024/vacation
+```
+
+The `--force` flag of the `convert` command only replaces previews in the *sidecar* folder, never JPEG files stored next to your originals. See also [Troubleshooting > Broken Thumbnails](getting-started/troubleshooting/index.md#broken-thumbnails).
+
 ## Docker Compose ##
 
 ### Dollar Signs ###

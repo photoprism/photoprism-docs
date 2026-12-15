@@ -129,6 +129,12 @@ Our members can activate [additional features](https://link.photoprism.app/membe
 - `oidc.*` mirrors the options covered in [Single Sign-On via OpenID Connect](openid-connect.md); set `PHOTOPRISM_DISABLE_OIDC=false` to enable federated logins.
 - `cluster.integration` lets you pull shared values from an existing PhotoPrism® Portal secret if you run Portal in the same cluster. Leave it disabled for standalone deployments.
 
+### Memory and Swap
+
+Kubernetes can let pods use swap space when a node has it, so that a temporary peak, e.g. while indexing a large RAW file or panorama, is moved to swap instead of ending the container. This is configured per node by the cluster administrator, not in the chart: it requires cgroup v2 and Kubernetes 1.34 or later (earlier versions need the `NodeSwap` feature gate), with `swapBehavior: LimitedSwap` set in the kubelet configuration (on OpenShift, in a `KubeletConfig` resource).
+
+With `LimitedSwap`, a pod gets a share of the node's swap in proportion to its memory **request**. Pods whose request equals their limit, as well as high-priority pods, get no swap at all. To benefit from it, keep `resources.limits.memory` above `resources.requests.memory` and set the request high enough for a useful share. Swap does not raise the memory limit itself, and swapping slows down indexing, so it complements sufficient memory rather than replacing it. [Learn more ›](https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/)
+
 ### Container Startup
 
 The chart runs the PhotoPrism binary directly as a non-root user, without additional privileges and capabilities, so that it is compatible with the Kubernetes Pod Security Standard `restricted`. Because the image's init script does not run, [`PHOTOPRISM_INIT`](../config-options.md#docker-image) actions, `PHOTOPRISM_UID`/`PHOTOPRISM_GID`, and automatic permission updates are not available. Update by pulling a newer image tag, set user and group IDs with `securityContext.runAsUser`, `securityContext.runAsGroup`, and `podSecurityContext.fsGroup`, and make sure existing volumes are readable and writable by them.

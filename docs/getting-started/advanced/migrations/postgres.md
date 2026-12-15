@@ -53,6 +53,23 @@ Store the database files in a folder on a local SSD, as shown above, rather than
 
 The [`photoprism backup`](../../../user-guide/backups/index.md#backup-command) and [`photoprism restore`](../../../user-guide/backups/restore.md#restore-command) commands work with PostgreSQL as well, using the `pg_dump` and `psql` clients included in our Docker images. An index backup created from PostgreSQL can only be restored into a PostgreSQL database. A restore is applied as a whole: if one statement fails, the database remains unchanged and the command reports the error.
 
+## Encrypted Connections
+
+If PhotoPrism and PostgreSQL run in the same Docker Compose project, as in the [example above](#setting-up-a-new-instance), they communicate over the internal Docker network, and you do not need to change anything. Connections configured with the `PHOTOPRISM_DATABASE_*` settings shown there are not encrypted.
+
+To connect to a database server on another computer over an encrypted connection, configure it with `PHOTOPRISM_DATABASE_DSN` instead and add the [`sslmode` parameter](https://www.postgresql.org/docs/current/libpq-ssl.html#LIBPQ-SSL-PROTECTION), for example:
+
+```yaml
+PHOTOPRISM_DATABASE_DRIVER: "postgres"
+PHOTOPRISM_DATABASE_DSN: "postgres://photoprism:insecure@db.example.com:5432/photoprism?sslmode=verify-full"
+```
+
+- `sslmode=verify-full` encrypts the connection and verifies the server certificate against the certificate authorities trusted in the container, so the certificate must be valid for the server's host name.
+- If the certificate was issued by your own certificate authority, make its certificate available in the container, e.g. in the *storage* folder, and add its path with `sslrootcert`, for example `&sslrootcert=/photoprism/storage/config/postgres-ca.pem`.
+- `sslmode=require` encrypts the connection without verifying the certificate, for example if the server uses a self-signed certificate. If you omit `sslmode`, the connection is encrypted when the server supports it, but the certificate is not verified either.
+
+Only `sslmode=verify-full` verifies that PhotoPrism is connected to the intended server. Special characters in the password must be percent-encoded in the DSN. The [`photoprism backup`](../../../user-guide/backups/index.md#backup-command) and [`photoprism restore`](../../../user-guide/backups/restore.md#restore-command) commands use the same settings. If the certificate cannot be verified, PhotoPrism keeps trying to connect for about a minute and then logs an error, such as `certificate signed by unknown authority`.
+
 ## Troubleshooting
 
 ### Cannot Connect

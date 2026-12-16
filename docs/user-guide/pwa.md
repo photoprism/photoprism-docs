@@ -14,7 +14,7 @@ The compatibility of our PWA has been tested with Apple Safari and Google Chrome
 === "Apple Safari (iOS)"
 
     1. Open PhotoPrism in Safari
-    2. Click :material-export-variant:
+    2. Click :material-export-variant: (on iOS 26 and later, you may need to open the menu next to the address bar and tap *Share* first)
 
         ![Screenshot](img/ios-1.jpg){: style="width:35%" class="shadow"}
 
@@ -22,7 +22,7 @@ The compatibility of our PWA has been tested with Apple Safari and Google Chrome
 
         ![Screenshot](img/ios-2.jpg){: style="width:35%" class="shadow"}
 
-    4. Choose a name and click *Add*
+    4. Choose a name and click *Add* (on iOS 26 and later, leave *Open as Web App* enabled, otherwise the icon opens PhotoPrism in your browser)
 
         ![Screenshot](img/ios-3.jpg){: style="width:35%" class="shadow"}
 

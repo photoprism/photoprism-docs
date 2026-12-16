@@ -4,7 +4,7 @@
     You can test [**upcoming features and enhancements**](https://link.photoprism.app/roadmap) by changing the image tag from `:latest` to [`:preview`](https://hub.docker.com/r/photoprism/photoprism/tags?page=1&name=preview) and then following [our update guide](getting-started/updates.md#development-preview) to download the newest image from [Docker Hub](https://hub.docker.com/r/photoprism/photoprism/tags) and restart your instance.
 
 ### Development Preview
-<span class="build">Build 261214-fddf6c1f3</span>
+<span class="build">Build 261216-cfd352621</span>
 
 Our [preview builds](getting-started/updates.md#development-preview) give you early access to [additional features and enhancements](https://github.com/orgs/photoprism/projects/5) that will be part of the next stable release. Thank you to everyone who [supports us as a member](https://www.photoprism.app/editions/#compare), contributes [pull requests](https://docs.photoprism.app/developer-guide/pull-requests/), or helps us [test the changes](https://github.com/photoprism/photoprism/issues?q=is%3Aissue%20state%3Aopen%20label%3Aplease-test)! [Learn more ›](getting-started/updates.md#development-preview)
 
@@ -27,11 +27,15 @@ What's new?
 - Search: [Added a sort button with reversible sort orders for photos, albums, and labels](https://docs.photoprism.app/user-guide/search/views/#sort-order) by [@omerdduran](https://github.com/omerdduran)
 - Search: [Fixed infinite scrolling after pressing Enter on an unchanged search](https://github.com/photoprism/photoprism/issues/5959)
 - Search: [Improved city and state filters to ignore letter case on PostgreSQL](https://github.com/photoprism/photoprism/issues/5947)
+- Search: [Improved requests with an invalid UID filter to return an empty result](https://docs.photoprism.app/user-guide/search/filters/)
+- Thumbs: [Reduced memory usage when processing large images](https://github.com/photoprism/photoprism/issues/5988)
 - Videos: [Improved VA-API transcoding performance](https://github.com/photoprism/photoprism/issues/5955)
 - Videos: [Added a warning when a hardware encoder cannot be started](https://docs.photoprism.app/getting-started/troubleshooting/docker/#hardware-transcoding)
+- Videos: [Added a log warning when transcoding stops due to insufficient memory](https://docs.photoprism.app/getting-started/troubleshooting/performance/#memory)
 - Metadata: [Fixed Google Pixel photos being detected as animated](https://github.com/photoprism/photoprism/issues/5936) by [@omerdduran](https://github.com/omerdduran)
 - CLI: [Fixed finishing an interrupted face migration with `faces migrate`](https://github.com/photoprism/photoprism/issues/5945)
 - CLI: [Improved face clustering and migration messages](https://github.com/photoprism/photoprism/issues/5944)
+- CLI: [Added a warning when a command flag follows an argument](https://docs.photoprism.app/getting-started/docker-compose/#command-line-interface)
 - API: [Improved search endpoints to apply the `reverse` parameter to every sort order](https://github.com/photoprism/photoprism/issues/683)
 - API: [Added a wide `cover` thumbnail type for album headers](https://docs.photoprism.app/developer-guide/media/thumbnails/#standard-sizes)
 - API: [`GET /api/v1/moments/time` is deprecated and now requires experimental features](https://github.com/photoprism/photoprism/issues/5971)

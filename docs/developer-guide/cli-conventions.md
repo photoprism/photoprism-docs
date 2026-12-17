@@ -1,6 +1,6 @@
 # CLI Conventions
 
-**Last Updated:** September 28, 2026
+**Last Updated:** December 17, 2026
 
 CLI commands are implemented in [`internal/commands`](https://github.com/photoprism/photoprism/tree/develop/internal/commands) (Community Edition), with Plus, Pro, and Portal registering their own commands and extending the shared ones under their own `internal/cmd`. This page covers the conventions new commands are expected to follow so that scripts, CI, and automation can rely on consistent behavior across editions.
 
@@ -37,6 +37,9 @@ Scripts can rely on the exit code without parsing the message:
 | `2`     | Usage error or unmet precondition (invalid flags, a missing required flag, a confirmation that cannot be shown without `--yes`) |
 | `3`     | The named user, client, session, or other resource does not exist or was already deleted                                        |
 | `4`–`6` | Portal-specific: unauthorized, conflict, and rate-limited, mirroring the HTTP status the Portal returned                        |
+| `75`    | `photoprism start` after a restart was requested, e.g. in *Settings*; never used for an error                                   |
+
+Our container startup scripts run `photoprism start` again only when it exits with `75`, so a command must never use that code for an error; `commands.ExitCode` and `commands.HandleExitErr` map it to `1`. Other process managers, such as a systemd unit, can do the same with `RestartForceExitStatus=75`.
 
 The full table with examples for each code lives in [`internal/commands/README.md`](https://github.com/photoprism/photoprism/blob/develop/internal/commands/README.md#exit-codes).
 

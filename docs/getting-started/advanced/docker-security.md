@@ -44,6 +44,18 @@ services:
 
 If you specify only the user ID, for example `user: "1000"`, the service keeps its `video` and `render` group memberships, which [hardware video transcoding](transcoding.md) requires. Specifying a group ID as well, for example `user: "1000:1000"`, removes these memberships so that the service has no access to hardware devices. We recommend this when security is a priority, and when network storage such as NFS requires an explicit group ID to read and write files, even though hardware transcoding is then not available. With our default entrypoint, the supported user IDs are 0, 33, 50-99, 500-600, 900-1250, and 2000-2100.
 
+Specifying a group ID also removes the `ssl-cert` group membership, which is required to read the private key of the default [self-signed certificate](../using-https.md#2-self-signed-certificate). PhotoPrism then starts without HTTPS and only accepts `http://` requests. If you need HTTPS in this case, use a [reverse proxy](../proxies/index.md), or add a [custom certificate](../using-https.md#3-custom-certificate) and key that the specified user can read to the `storage/config/certificates` folder.
+
+To give the service access to files that only a certain group on your host can read, you can add the numeric ID of this group with the `group_add` [service property](https://docs.docker.com/reference/compose-file/services/#group_add). The existing group memberships are not affected. This requires the `user` property and has no effect with the [environment variables](#compatibility-option) described below:
+
+```yaml
+services:
+  photoprism:
+    user: "1000"
+    group_add:
+      - "65540"
+```
+
 *If you are using [hardware video transcoding](transcoding.md#intel-quick-sync), it should depend on the owner of the video device which user and group you choose so that the service has permission to access it.*
 
 ### Hardened Configuration

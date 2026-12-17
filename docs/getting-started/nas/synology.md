@@ -138,6 +138,41 @@ Follow the steps below if you prefer Synology's built-in [Container Manager](htt
 3. Revisit the Compose file any time you need to adjust paths, environment variables, or add hardware acceleration flags documented in [Config Options](../config-options.md).
 4. Our [First Steps 👣](../../user-guide/first-steps.md) tutorial guides you through the user interface and settings to ensure your library is indexed according to your individual preferences.
 
+### Using Shared Folders With Restricted Permissions ###
+
+If you [run the service as a non-root user](../advanced/docker-security.md#run-services-as-non-root-user), for example with `user: "1000"`, it may not have permission to read an existing shared folder, since this user ID does not belong to a DSM account. Instead of granting access to *Everyone*, which also applies to all other accounts on your NAS, we recommend creating a group for this purpose:
+
+1. Open **Control Panel ▸ User & Group ▸ Group** and create a group, for example `photoprism-read`. It does not need any members or application privileges.
+2. In **File Station**, right-click the folder that contains your pictures, select **Properties ▸ Permission**, and create an entry that allows *Read* access for this group. Leave the existing entries unchanged.
+3. Connect to your NAS via SSH and run the following command to find the numeric group ID, which is the third value in the output:
+
+    ```bash
+    grep photoprism-read /etc/group
+    ```
+
+4. Add this ID to the `photoprism` service in your Compose file, replacing `65540` and the folder path with your own values, and then rebuild the project:
+
+    ```yaml
+    services:
+      photoprism:
+        user: "1000"
+        group_add:
+          - "65540"
+        environment:
+          # disables features that require write permission for originals
+          PHOTOPRISM_READONLY: "true"
+        volumes:
+          # ":ro" prevents the container from changing your originals
+          - /volume1/media/pictures:/photoprism/originals:ro
+    ```
+
+Specify the user ID without a group ID, as the [default HTTPS certificate](../advanced/docker-security.md#run-services-as-non-root-user) cannot be used otherwise. If you want to upload or delete files with PhotoPrism, grant the group *Read/Write* access and omit `PHOTOPRISM_READONLY` and `:ro`.
+
+Subfolders that do not inherit permissions need their own entry for the group. You can check the result under **Properties ▸ Permission ▸ Advanced options ▸ Permission Inspector**.
+
+!!! danger ""
+    Do not select *Apply to this folder, sub-folders and files* if there are subfolders with their own permissions, as these may be overwritten. Also avoid running `chmod` on shared folders, since this [replaces the Windows ACL permissions](https://kb.synology.com/en-global/DSM/tutorial/Revert_to_Windows_ACL_permission) that DSM uses by default.
+
 ## Troubleshooting ##
 
 If your device runs out of memory or other system resources:

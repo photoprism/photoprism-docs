@@ -4,7 +4,7 @@
     You can test [**upcoming features and enhancements**](https://link.photoprism.app/roadmap) by changing the image tag from `:latest` to [`:preview`](https://hub.docker.com/r/photoprism/photoprism/tags?page=1&name=preview) and then following [our update guide](getting-started/updates.md#development-preview) to download the newest image from [Docker Hub](https://hub.docker.com/r/photoprism/photoprism/tags) and restart your instance.
 
 ### Development Preview
-<span class="build">Build 261216-c57e6e67c</span>
+<span class="build">Build 261217-9b127ec15</span>
 
 Our [preview builds](getting-started/updates.md#development-preview) give you early access to [additional features and enhancements](https://github.com/orgs/photoprism/projects/5) that will be part of the next stable release. Thank you to everyone who [supports us as a member](https://www.photoprism.app/editions/#compare), contributes [pull requests](https://docs.photoprism.app/developer-guide/pull-requests/), or helps us [test the changes](https://github.com/photoprism/photoprism/issues?q=is%3Aissue%20state%3Aopen%20label%3Aplease-test)! [Learn more ›](getting-started/updates.md#development-preview)
 
@@ -46,6 +46,7 @@ What's new?
 - Backup: [Database backups are skipped when free storage is below the configured threshold](https://github.com/photoprism/photoprism/issues/5986)
 - Docker: [Improved default settings for containers with CPU or memory limits](https://github.com/photoprism/photoprism/issues/5889)
 - Docker: [Upgraded base image to Ubuntu 26.10 (Stonking Stingray)](https://github.com/photoprism/photoprism/issues/5923)
+- Docker: [Fixed startup when only `PHOTOPRISM_UID` is set](https://github.com/photoprism/photoprism/issues/5993)
 - Security: [Upgraded Go from v1.27.3 to v1.27.5 (12 CVE fixes)](https://github.com/golang/go/issues?q=milestone%3AGo1.27.5)
 - Security: [Upgraded the MySQL/MariaDB driver from v1.10.1 to v1.11.0 (2 GHSA fixes)](https://github.com/go-sql-driver/mysql/releases/tag/v1.11.0)
 - Security: [Upgraded `golang.org/x/net` from v0.62.0 to v0.65.0 (2 CVE fixes)](https://pkg.go.dev/vuln/GO-2026-7051)

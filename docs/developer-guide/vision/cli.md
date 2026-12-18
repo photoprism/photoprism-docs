@@ -388,7 +388,7 @@ The dry run's "identified manually" figure is counted the same way and additiona
 Two guards act on the result:
 
 - **The finalize guard refuses a destructive finalize** when more than 10% of the markers that clear both clustering bars lost their vector. Markers below those bars are deliberately excluded from the ratio, because they seed no cluster and join none — counting them made a detector that re-finds fewer weak faces look like a storage fault.
-- **The exit status is non-zero whenever any marker lost its vector**, not only a clusterable one. A run that discarded a large share of a library below the clustering bars would otherwise be indistinguishable from a clean run to anything checking the exit code.
+- **The exit status is non-zero whenever any marker lost its vector**, not only a clusterable one. A run that discarded a large share of a library below the clustering bars would otherwise be indistinguishable from a clean run to anything checking the exit code. If the run has already recorded the new model, its error message ends with an instruction to restart the instance, which is still required.
 
 Use `--force` to finalize a migration even when some markers could not be re-embedded.
 

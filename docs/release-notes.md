@@ -25,7 +25,7 @@ What's new?
 - Auth: [Added sign-in and sign-out log messages in every edition](https://github.com/photoprism/photoprism/issues/952)
 - Faces: [Fixed importing regions from Microsoft XMP on rotated photos](https://github.com/photoprism/photoprism/issues/5994)
 - Places: [Fixed map labels for regional languages such as Brazilian Portuguese](https://docs.photoprism.app/user-guide/organize/places/)
-- Search: [Added a button to reverse the order of photos, albums, and labels](https://docs.photoprism.app/user-guide/search/views/#sort-order) by [@omerdduran](https://github.com/omerdduran)
+- Search: [Sort order of photos, albums, and labels can be reversed](https://docs.photoprism.app/user-guide/search/views/#sort-order) by [@omerdduran](https://github.com/omerdduran)
 - Search: [Fixed infinite scrolling after pressing Enter on an unchanged search](https://github.com/photoprism/photoprism/issues/5959)
 - Search: [Improved city and state filters to ignore letter case on PostgreSQL](https://github.com/photoprism/photoprism/issues/5947)
 - Search: [Improved requests with an invalid UID filter to return an empty result](https://docs.photoprism.app/user-guide/search/filters/)

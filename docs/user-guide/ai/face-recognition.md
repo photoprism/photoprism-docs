@@ -42,6 +42,15 @@ photoprism faces optimize       # optional tidy-up
 
 To check the result, `photoprism faces status` reports which model is in use and why clustering is waiting if no clusters are forming.
 
+The migration keeps the face markers your library already has, including the ones a previous detector placed on areas that are not faces, such as objects, text, or clothing. Unless they were assigned to a person, these stay visible and appear among the new faces. To remove them, [create a backup](#creating-a-backup), make sure [`PHOTOPRISM_FACE_SCORE`](#detection-settings) is not set to a value carried over from an earlier release, and run the following while no indexing or import is under way:
+
+```bash
+photoprism faces reset --detector=yunet # detect faces again, remove unnamed markers not found
+photoprism faces update                 # recognize faces again
+```
+
+This detects the faces in all pictures again and removes the unnamed markers the detector does not find, while the names you assigned are kept. Faces that were only matched to a person automatically are matched again by the update.
+
 If you would rather start from a clean state, [create a backup](#creating-a-backup), then run `photoprism faces reset -f` followed by `photoprism faces index`. All detected faces must then be reassigned.
 
 !!! note ""

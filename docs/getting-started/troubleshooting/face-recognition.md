@@ -45,6 +45,14 @@ If only the browser is slow:
 - [ ] Rotate pictures that are not displayed upright and index them again, as [rotated faces](../../known-issues.md#rotated-faces) are often not detected at all
 - [ ] Note that recognition is less reliable for [young children](../../known-issues.md#children-and-pictures-taken-years-apart)
 
+## Objects Detected as Faces
+
+Markers appear on objects, text, backgrounds, or parts of faces, or almost every picture shows up among the new faces:
+
+- [ ] Remove [`PHOTOPRISM_FACE_SCORE`](../../user-guide/ai/face-recognition.md#detection-settings) if it is set to a value carried over from an earlier release, so the detector's own calibrated threshold applies, and recreate the container
+- [ ] Check the threshold in force with `photoprism faces status`
+- [ ] After a [migration](../../user-guide/ai/face-recognition.md#upgrading-an-existing-library), remove the markers a previous detector placed with `photoprism faces reset --detector=yunet`, followed by `photoprism faces update` — [create a backup](../../user-guide/ai/face-recognition.md#creating-a-backup) first
+
 ## No People Shown
 
 Faces have been detected, but *People* stays empty:

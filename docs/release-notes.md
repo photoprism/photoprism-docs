@@ -18,6 +18,7 @@ Upgrade Notes
 
 - [API requests that perform an action disabled in *Settings*, such as *Delete*, *Archive*, *Share*, or *Edit*, receive a 403 error.](https://docs.photoprism.app/user-guide/settings/general/) Apps that hide these actions based on the feature settings are not affected. To delete hidden pictures permanently while *Archive* is disabled, the batch delete request accepts an optional `state` field with the value `hidden`; without it, archived pictures are deleted as before.
 - [At most two uploads are processed at the same time by default.](https://github.com/photoprism/photoprism/issues/5979) Further uploads wait for a free slot, so clients should allow a longer timeout when processing an upload and retry it if a proxy ends the request. Admins can change the limit with `PHOTOPRISM_UPLOAD_WORKERS`, and `-1` disables it.
+- [The default number of database backups to keep increases from 3 to 7.](https://docs.photoprism.app/user-guide/backups/) `PHOTOPRISM_BACKUP_RETAIN` now also keeps the newest backup of each of that many recent days, as well as all backups of the latest day. Backups of earlier days are compressed.
 
 What's new?
 

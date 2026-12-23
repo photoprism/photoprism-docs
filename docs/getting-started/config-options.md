@@ -8,7 +8,7 @@
 
 | Environment                                      | CLI Flag                | Default                      | Description                                                                                                                                                                                                     |
 |:-------------------------------------------------|:------------------------|:-----------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_AUTH_MODE                             | --auth-mode             | password                     | authentication `MODE` (public[^2], password)                                                                                                                                                                        |
+| PHOTOPRISM_AUTH_MODE                             | --auth-mode             | password                     | authentication `MODE` (public[^2], password)                                                                                                                                                                    |
 | PHOTOPRISM_ADMIN_USER, PHOTOPRISM_ADMIN_USERNAME | --admin-user            | admin                        | `USERNAME` of the superadmin account that is created on first startup                                                                                                                                           |
 | PHOTOPRISM_ADMIN_PASSWORD                        | --admin-password        |                              | initial `PASSWORD` of the superadmin account (8-72 characters)                                                                                                                                                  |
 | PHOTOPRISM_PASSWORD_LENGTH                       | --password-length       | 8                            | minimum password `LENGTH` in characters                                                                                                                                                                         |
@@ -30,6 +30,8 @@
 | PHOTOPRISM_SESSION_MAXAGE                        | --session-maxage        | 1209600                      | session expiration time in `SECONDS`, doubled for accounts with 2FA, not used for OIDC (-1 to disable)                                                                                                          |
 | PHOTOPRISM_SESSION_TIMEOUT                       | --session-timeout       | 604800                       | idle time in `SECONDS` for sessions without expiration, doubled for accounts with 2FA, not used for OIDC (-1 to disable)                                                                                        |
 | PHOTOPRISM_SESSION_CACHE                         | --session-cache         | 900                          | session cache duration in `SECONDS` (60-3600)                                                                                                                                                                   |
+| PHOTOPRISM_SESSION_COOKIE                        | --session-cookie        | false                        | sets an HttpOnly session cookie at sign-in                                                                                                                                                                      |
+| PHOTOPRISM_PREVIEW_ACCESS                        | --preview-access        | token                        | `ACCESS` that preview requests require besides the URL token (token, session)                                                                                                                                   |
 | PHOTOPRISM_DOWNLOAD_TOKEN                        | --download-token        |                              | shared static `TOKEN` for permanent download URLs (leave blank to accept signed tokens only)                                                                                                                    |
 | PHOTOPRISM_DOWNLOAD_TOKEN_MAXAGE                 | --download-token-maxage | 3600                         | signed download token lifetime in `SECONDS` (minimum 900)                                                                                                                                                       |
 | PHOTOPRISM_PREVIEW_TOKEN                         | --preview-token         |                              | shared static `TOKEN` for thumbnail and video streaming URLs (leave blank for an automatic value)                                                                                                               |
@@ -45,30 +47,31 @@
 
 ### Storage
 
-| Environment                 | CLI Flag           | Default                      | Description                                                                                              |
-|:----------------------------|:-------------------|:-----------------------------|:---------------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_STORAGE_PATH     | --storage-path     |                              | writable storage `PATH` for sidecar, cache, and database files                                           |
-| PHOTOPRISM_STORAGE_CASE     | --storage-case     | auto                         | file name case `MODE` of storage, also used for originals of unknown mode (auto, sensitive, insensitive) |
-| PHOTOPRISM_STORAGE_FREE     | --storage-free     | -1                           | minimum free storage in `PERCENT` required for indexing, importing, and uploads (1-99; -1 to disable)    |
-| PHOTOPRISM_CONFIG_PATH      | --config-path      |                              | config storage `PATH` or options.yml filename (values override CLI flags and environment variables)      |
-| PHOTOPRISM_DEFAULTS_YAML    | --defaults-yaml    | /etc/photoprism/defaults.yml | default config `FILENAME` (values do not override CLI flags or environment variables)                    |
-| PHOTOPRISM_ORIGINALS_PATH   | --originals-path   |                              | storage `PATH` of your original media files (photos and videos)                                          |
-| PHOTOPRISM_ORIGINALS_CASE   | --originals-case   | auto                         | file name case `MODE` of originals (auto, sensitive, insensitive)                                        |
-| PHOTOPRISM_ORIGINALS_LIMIT  | --originals-limit  | 5000                         | maximum size of a single media file in `MB` (-1 to disable)                                              |
-| PHOTOPRISM_RESOLUTION_LIMIT | --resolution-limit | 150                          | maximum resolution of media files in `MEGAPIXELS` (1-900; -1 to disable)                                 |
-| PHOTOPRISM_USERS_PATH       | --users-path       | users                        | relative `PATH` to create base and upload subdirectories for users                                       |
-| PHOTOPRISM_IMPORT_PATH      | --import-path      |                              | base `PATH` from which files can be imported to originals *optional*                                     |
-| PHOTOPRISM_IMPORT_DEST      | --import-dest      |                              | relative originals `PATH` in which files should be imported by default *optional*                        |
-| PHOTOPRISM_IMPORT_ALLOW     | --import-allow     |                              | restricts imports to these file types (comma-separated list of `EXTENSIONS`; leave blank to allow all)   |
-| PHOTOPRISM_UPLOAD_NSFW      | --upload-nsfw      | false                        | allows uploads that might be offensive (skips NSFW screening)                                            |
-| PHOTOPRISM_UPLOAD_ALLOW     | --upload-allow     |                              | further restricts web uploads to these file types (comma-separated list of `EXTENSIONS`)                 |
-| PHOTOPRISM_UPLOAD_ARCHIVES  | --upload-archives  | false                        | allows upload of zip archives (will be extracted before import)                                          |
-| PHOTOPRISM_UPLOAD_LIMIT     | --upload-limit     | 5000                         | maximum total size of web uploads in `MB` (-1 to disable)                                                |
-| PHOTOPRISM_UPLOAD_MAXAGE    | --upload-maxage    | 604800                       | maximum age of staged uploads that were not imported in `SECONDS` (86400-3153600000; -1 to keep them)    |
-| PHOTOPRISM_CACHE_PATH       | --cache-path       |                              | custom cache `PATH` for sessions and thumbnail files *optional*                                          |
-| PHOTOPRISM_TEMP_PATH        | --temp-path        |                              | temporary file `PATH` *optional*                                                                         |
-| PHOTOPRISM_ASSETS_PATH      | --assets-path      |                              | assets `PATH` containing static resources like icons, models, and translations                           |
-| PHOTOPRISM_MODELS_PATH      | --models-path      |                              | custom model assets `PATH` where computer vision models are located                                      |
+| Environment                 | CLI Flag           | Default                      | Description                                                                                                                          |
+|:----------------------------|:-------------------|:-----------------------------|:-------------------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_STORAGE_PATH     | --storage-path     |                              | writable storage `PATH` for sidecar, cache, and database files                                                                       |
+| PHOTOPRISM_STORAGE_CASE     | --storage-case     | auto                         | file name case `MODE` of storage, also used for originals of unknown mode (auto, sensitive, insensitive)                             |
+| PHOTOPRISM_STORAGE_FREE     | --storage-free     | -1                           | minimum free storage in `PERCENT` required for indexing, importing, uploads, on-demand thumbnails, and backups (1-99; -1 to disable) |
+| PHOTOPRISM_CONFIG_PATH      | --config-path      |                              | config storage `PATH` or options.yml filename (values override CLI flags and environment variables)                                  |
+| PHOTOPRISM_DEFAULTS_YAML    | --defaults-yaml    | /etc/photoprism/defaults.yml | default config `FILENAME` (values do not override CLI flags or environment variables)                                                |
+| PHOTOPRISM_ORIGINALS_PATH   | --originals-path   |                              | storage `PATH` of your original media files (photos and videos)                                                                      |
+| PHOTOPRISM_ORIGINALS_CASE   | --originals-case   | auto                         | file name case `MODE` of originals (auto, sensitive, insensitive)                                                                    |
+| PHOTOPRISM_ORIGINALS_LIMIT  | --originals-limit  | 5000                         | maximum size of a single media file in `MB` (-1 to disable)                                                                          |
+| PHOTOPRISM_RESOLUTION_LIMIT | --resolution-limit | 150                          | maximum resolution of media files in `MEGAPIXELS` (1-900; -1 to disable)                                                             |
+| PHOTOPRISM_USERS_PATH       | --users-path       | users                        | relative `PATH` to create base and upload subdirectories for users                                                                   |
+| PHOTOPRISM_IMPORT_PATH      | --import-path      |                              | base `PATH` from which files can be imported to originals *optional*                                                                 |
+| PHOTOPRISM_IMPORT_DEST      | --import-dest      |                              | relative originals `PATH` in which files should be imported by default *optional*                                                    |
+| PHOTOPRISM_IMPORT_ALLOW     | --import-allow     |                              | restricts imports to these file types (comma-separated list of `EXTENSIONS`; leave blank to allow all)                               |
+| PHOTOPRISM_UPLOAD_NSFW      | --upload-nsfw      | false                        | allows uploads that might be offensive (skips NSFW screening)                                                                        |
+| PHOTOPRISM_UPLOAD_ALLOW     | --upload-allow     |                              | further restricts web uploads to these file types (comma-separated list of `EXTENSIONS`)                                             |
+| PHOTOPRISM_UPLOAD_ARCHIVES  | --upload-archives  | false                        | allows upload of zip archives (will be extracted before import)                                                                      |
+| PHOTOPRISM_UPLOAD_LIMIT     | --upload-limit     | 5000                         | maximum total size of web uploads in `MB` (-1 to disable)                                                                            |
+| PHOTOPRISM_UPLOAD_MAXAGE    | --upload-maxage    | 604800                       | maximum age of staged uploads that were not imported in `SECONDS` (86400-3153600000; -1 to keep them)                                |
+| PHOTOPRISM_UPLOAD_WORKERS   | --upload-workers   | 2                            | maximum `NUMBER` of uploads processed at the same time (-1 to disable)                                                               |
+| PHOTOPRISM_CACHE_PATH       | --cache-path       |                              | custom cache `PATH` for sessions and thumbnail files *optional*                                                                      |
+| PHOTOPRISM_TEMP_PATH        | --temp-path        |                              | temporary file `PATH` *optional*                                                                                                     |
+| PHOTOPRISM_ASSETS_PATH      | --assets-path      |                              | assets `PATH` containing static resources like icons, models, and translations                                                       |
+| PHOTOPRISM_MODELS_PATH      | --models-path      |                              | custom model assets `PATH` where computer vision models are located                                                                  |
 
 ### Sidecar Files
 
@@ -79,26 +82,26 @@
 
 ### Usage
 
-| Environment            | CLI Flag      | Default | Description                                                       |
-|:-----------------------|:--------------|:--------|:------------------------------------------------------------------|
-| PHOTOPRISM_USAGE_INFO  | --usage-info  | false   | displays storage usage information in the user interface          |
-| PHOTOPRISM_FILES_QUOTA | --files-quota | 0       | maximum total size of all indexed files in `GB` (0 for unlimited) |
+| Environment            | CLI Flag      | Default | Description                                                                                                                              |
+|:-----------------------|:--------------|:--------|:-----------------------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_USAGE_INFO  | --usage-info  | false   | displays storage usage information in the user interface                                                                                 |
+| PHOTOPRISM_FILES_QUOTA | --files-quota | 0       | maximum total size of all indexed files in `GB`, above which indexing, imports, uploads, and on-demand thumbnails stop (0 for unlimited) |
 
 ### Backup
 
-| Environment                | CLI Flag          | Default | Description                                                                                                   |
-|:---------------------------|:------------------|:--------|:--------------------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_BACKUP_PATH     | --backup-path     |         | custom base `PATH` for creating and restoring backups *optional*                                              |
-| PHOTOPRISM_BACKUP_SCHEDULE | --backup-schedule | daily   | backup `SCHEDULE` in cron format (e.g. "0 12 \* \* \*" for daily at noon) or at a random time (daily, weekly) |
-| PHOTOPRISM_BACKUP_RETAIN   | --backup-retain   | 3       | `NUMBER` of index backups to keep (-1 to keep all)                                                            |
-| PHOTOPRISM_BACKUP_DATABASE | --backup-database | true    | enables regular backups based on the configured schedule                                                      |
-| PHOTOPRISM_BACKUP_ALBUMS   | --backup-albums   | true    | enables the use of YAML files for backing up album metadata                                                   |
+| Environment                | CLI Flag          | Default | Description                                                                                                                                                                        |
+|:---------------------------|:------------------|:--------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_BACKUP_PATH     | --backup-path     |         | custom base `PATH` for creating and restoring backups *optional*                                                                                                                   |
+| PHOTOPRISM_BACKUP_SCHEDULE | --backup-schedule | daily   | backup `SCHEDULE` in cron format (e.g. "0 12 \* \* \*" for daily at noon) or at a random time (daily, weekly)                                                                      |
+| PHOTOPRISM_BACKUP_RETAIN   | --backup-retain   | 7       | keeps the `NUMBER` newest database backups, the newest of each of the last NUMBER days with backups, and all of the latest day, compressing backups of earlier days (-1 keeps all) |
+| PHOTOPRISM_BACKUP_DATABASE | --backup-database | true    | enables regular backups based on the configured schedule                                                                                                                           |
+| PHOTOPRISM_BACKUP_ALBUMS   | --backup-albums   | true    | enables the use of YAML files for backing up album metadata                                                                                                                        |
 
 ### Indexing
 
 | Environment                                  | CLI Flag          | Default | Description                                                                                       |
 |:---------------------------------------------|:------------------|:--------|:--------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_INDEX_WORKERS, PHOTOPRISM_WORKERS | --index-workers   | auto    | maximum `NUMBER` of indexing workers, or 'auto' to derive from the available CPU cores            |
+| PHOTOPRISM_INDEX_WORKERS, PHOTOPRISM_WORKERS | --index-workers   | auto    | maximum `NUMBER` of indexing workers, or 'auto' to derive from the usable CPUs                    |
 | PHOTOPRISM_INDEX_SCHEDULE                    | --index-schedule  |         | indexing `SCHEDULE` in cron format (e.g. "@every 3h" for every 3 hours; "" to disable)            |
 | PHOTOPRISM_WAKEUP_INTERVAL                   | --wakeup-interval | 15m0s   | `TIME` between facial recognition, file sync, and metadata worker runs (1-86400s)                 |
 | PHOTOPRISM_AUTO_INDEX                        | --auto-index      | 300     | delay before automatically indexing files in `SECONDS` when uploading via WebDAV (-1 to disable)  |
@@ -126,7 +129,7 @@
 | PHOTOPRISM_DISABLE_RAWTHERAPEE | --disable-rawtherapee | false   | disables conversion of RAW images with RawTherapee                                                |
 | PHOTOPRISM_DISABLE_IMAGEMAGICK | --disable-imagemagick | false   | disables conversion of image files with ImageMagick                                               |
 | PHOTOPRISM_DISABLE_HEIFCONVERT | --disable-heifconvert | false   | disables conversion of HEIC images with libheif                                                   |
-| PHOTOPRISM_DISABLE_RSVGCONVERT | --disable-rsvgconvert | false   | disables conversion of SVG graphics with librsvg *plus*                                           |
+| PHOTOPRISM_DISABLE_RSVGCONVERT | --disable-rsvgconvert | false   | disables conversion of SVG graphics with librsvg (SVG files then get no previews) *plus*          |
 | PHOTOPRISM_DISABLE_VECTORS     | --disable-vectors     | false   | disables vector graphics support *plus*                                                           |
 | PHOTOPRISM_DISABLE_JPEGXL      | --disable-jpegxl      | false   | disables JPEG XL file format support                                                              |
 | PHOTOPRISM_DISABLE_RAW         | --disable-raw         | false   | disables indexing and conversion of RAW images                                                    |
@@ -151,70 +154,73 @@
 
 ### Site Information
 
-| Environment                 | CLI Flag           | Default                                                                               | Description                                                                                    |
-|:----------------------------|:-------------------|:--------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------|
-| PHOTOPRISM_SITE_URL         | --site-url         | http://localhost:2342/                                                                | canonical site `URL` used in generated links and to determine HTTPS/TLS (scheme://host[:port]) |
-| PHOTOPRISM_SITE_AUTHOR      | --site-author      |                                                                                       | site `OWNER` shown in the author meta tag                                                      |
-| PHOTOPRISM_SITE_NAME        | --site-name        |                                                                                       | short `NAME` for identifying this instance within a cluster *optional*                         |
-| PHOTOPRISM_SITE_TITLE       | --site-title       |                                                                                       | main `TITLE` shown in the web interface and meta tags                                          |
-| PHOTOPRISM_SITE_CAPTION     | --site-caption     | AI-Powered Photos App                                                                 | short `CAPTION` or tagline shown alongside the title                                           |
-| PHOTOPRISM_SITE_DESCRIPTION | --site-description |                                                                                       | longer `DESCRIPTION` shown in SEO and social meta tags *optional*                              |
-| PHOTOPRISM_SITE_FAVICON     | --site-favicon     |                                                                                       | custom favicon `FILENAME` for web browsers *optional*                                          |
-| PHOTOPRISM_SITE_PREVIEW     | --site-preview     |                                                                                       | sharing preview image `URL`                                                                    |
-| PHOTOPRISM_CDN_URL          | --cdn-url          |                                                                                       | content delivery network `URL`                                                                 |
-| PHOTOPRISM_CDN_VIDEO        | --cdn-video        | false                                                                                 | streams videos over the specified CDN                                                          |
-| PHOTOPRISM_CORS_ORIGIN      | --cors-origin      |                                                                                       | origin `URL` allowed to make cross-origin requests (leave blank to disable, * to allow all)    |
-| PHOTOPRISM_CORS_HEADERS     | --cors-headers     | Accept, Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location | one or more `HEADERS` that browsers should see when performing a cross-origin request          |
-| PHOTOPRISM_CORS_METHODS     | --cors-methods     | GET, HEAD, OPTIONS                                                                    | one or more `METHODS` that may be used when performing a cross-origin request                  |
+| Environment                 | CLI Flag           | Default                                                                       | Description                                                                                                              |
+|:----------------------------|:-------------------|:------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_SITE_URL         | --site-url         | http://localhost:2342/                                                        | canonical site `URL` used in generated links and to determine HTTPS/TLS (scheme://host[:port])                           |
+| PHOTOPRISM_SITE_AUTHOR      | --site-author      |                                                                               | site `OWNER` shown in the author meta tag                                                                                |
+| PHOTOPRISM_SITE_NAME        | --site-name        |                                                                               | short `NAME` for identifying this instance within a cluster *optional*                                                   |
+| PHOTOPRISM_SITE_TITLE       | --site-title       |                                                                               | main `TITLE` shown in the web interface and meta tags                                                                    |
+| PHOTOPRISM_SITE_CAPTION     | --site-caption     | AI-Powered Photos App                                                         | short `CAPTION` or tagline shown alongside the title                                                                     |
+| PHOTOPRISM_SITE_DESCRIPTION | --site-description |                                                                               | longer `DESCRIPTION` shown in SEO and social meta tags *optional*                                                        |
+| PHOTOPRISM_SITE_FAVICON     | --site-favicon     |                                                                               | custom favicon `FILENAME` for web browsers *optional*                                                                    |
+| PHOTOPRISM_SITE_PREVIEW     | --site-preview     |                                                                               | sharing preview image `URL`                                                                                              |
+| PHOTOPRISM_CDN_URL          | --cdn-url          |                                                                               | content delivery network `URL`                                                                                           |
+| PHOTOPRISM_CDN_VIDEO        | --cdn-video        | false                                                                         | streams videos over the specified CDN                                                                                    |
+| PHOTOPRISM_CORS_ORIGIN      | --cors-origin      |                                                                               | origin `URL` allowed to make cross-origin requests (leave blank to disable, * to allow all)                              |
+| PHOTOPRISM_CORS_HEADERS     | --cors-headers     | Accept, Range                                                                 | request `HEADERS` that cross-origin requests may send, e.g. Authorization, Content-Type and X-Auth-Token for API clients |
+| PHOTOPRISM_CORS_EXPOSE      | --cors-expose      | Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location | response `HEADERS` that scripts on the allowed origin may read                                                           |
+| PHOTOPRISM_CORS_METHODS     | --cors-methods     | GET, HEAD, OPTIONS                                                            | one or more `METHODS` that may be used when performing a cross-origin request                                            |
 
 ### Networking
 
-| Environment                     | CLI Flag               | Default                         | Description                                                                                             |
-|:--------------------------------|:-----------------------|:--------------------------------|:--------------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_HTTPS_PROXY          | --https-proxy          |                                 | proxy server `URL` to be used for outgoing connections *optional*                                       |
-| PHOTOPRISM_HTTPS_PROXY_INSECURE | --https-proxy-insecure | false                           | ignores invalid HTTPS certificates when using a proxy                                                   |
-| PHOTOPRISM_TRUSTED_PLATFORM     | --trusted-platform     |                                 | trusted client IP header `NAME`, e.g. when running behind a cloud provider load balancer                |
-| PHOTOPRISM_TRUSTED_PROXY        | --trusted-proxy        | 172.16.0.0/12, 127.0.0.0/8, ::1 | `CIDR` ranges or IPv4/v6 addresses from which reverse proxy headers can be trusted, separated by commas |
-| PHOTOPRISM_PROXY_CLIENT_HEADER  | --proxy-client-header  | X-Forwarded-For                 | proxy client IP header `NAME`, e.g. X-Forwarded-For, X-Client-IP, X-Real-IP, or CF-Connecting-IP        |
-| PHOTOPRISM_PROXY_PROTO_HEADER   | --proxy-proto-header   | X-Forwarded-Proto               | proxy protocol header `NAME`                                                                            |
-| PHOTOPRISM_PROXY_PROTO_HTTPS    | --proxy-proto-https    | https                           | forwarded HTTPS protocol `NAME`                                                                         |
-| PHOTOPRISM_SERVICES_CIDR        | --services-cidr        |                                 | comma-separated `CIDR` ranges or IPs allowed for outbound service connections, e.g. 172.18.0.0/16       |
+| Environment                     | CLI Flag               | Default                         | Description                                                                                                                           |
+|:--------------------------------|:-----------------------|:--------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_HTTPS_PROXY          | --https-proxy          |                                 | proxy server `URL` to be used for outgoing connections *optional*                                                                     |
+| PHOTOPRISM_HTTPS_PROXY_INSECURE | --https-proxy-insecure | false                           | disables HTTPS certificate verification for most outgoing requests, including those that bypass the proxy, when an HTTPS proxy is set |
+| PHOTOPRISM_TRUSTED_PLATFORM     | --trusted-platform     |                                 | trusted client IP header `NAME` of a cloud load balancer (also enables cleartext HTTP/2)                                              |
+| PHOTOPRISM_TRUSTED_PROXY        | --trusted-proxy        | 172.16.0.0/12, 127.0.0.0/8, ::1 | `CIDR` ranges or IPv4/v6 addresses from which reverse proxy headers can be trusted, separated by commas                               |
+| PHOTOPRISM_PROXY_CLIENT_HEADER  | --proxy-client-header  | X-Forwarded-For                 | proxy client IP header `NAME`, e.g. X-Forwarded-For, X-Client-IP, X-Real-IP, or CF-Connecting-IP                                      |
+| PHOTOPRISM_PROXY_PROTO_HEADER   | --proxy-proto-header   | X-Forwarded-Proto               | proxy protocol header `NAME`                                                                                                          |
+| PHOTOPRISM_PROXY_PROTO_HTTPS    | --proxy-proto-https    | https                           | forwarded HTTPS protocol `NAME`                                                                                                       |
+| PHOTOPRISM_SERVICES_CIDR        | --services-cidr        |                                 | comma-separated `CIDR` ranges or IPs allowed for outbound service connections, e.g. 172.18.0.0/16                                     |
 
 ### Web Server
 
-| Environment                     | CLI Flag               | Default     | Description                                                                                               |
-|:--------------------------------|:-----------------------|:------------|:----------------------------------------------------------------------------------------------------------|
-| PHOTOPRISM_DISABLE_TLS          | --disable-tls          | false       | disables HTTPS/TLS even if the site URL starts with https:// and a certificate or TLS email is configured |
-| PHOTOPRISM_DEFAULT_TLS          | --default-tls          | false       | uses a self-signed HTTPS/TLS certificate if no other certificate is available                             |
-| PHOTOPRISM_TLS_EMAIL            | --tls-email            |             | `EMAIL` address to obtain an HTTPS certificate from Let's Encrypt, which must reach port 443              |
-| PHOTOPRISM_TLS_CERT             | --tls-cert             |             | public HTTPS certificate `FILENAME` (.crt), ignored for Unix domain sockets and with automatic HTTPS      |
-| PHOTOPRISM_TLS_KEY              | --tls-key              |             | private HTTPS key `FILENAME` (.key), ignored for Unix domain sockets and with automatic HTTPS             |
-| PHOTOPRISM_DISABLE_STS          | --disable-sts          | false       | disables HTTP Strict-Transport-Security (STS) header                                                      |
-| PHOTOPRISM_STS_SECONDS          | --sts-seconds          | 31536000    | `TIME` for the browser to remember that the site is to be accessed only via HTTPS (0 to disable) *plus*   |
-| PHOTOPRISM_STS_SUBDOMAINS       | --sts-subdomains       | false       | applies rule to all subdomains *plus*                                                                     |
-| PHOTOPRISM_STS_PRELOAD          | --sts-preload          | false       | allows submission to Google's HSTS preload service *plus*                                                 |
-| PHOTOPRISM_AUTH_LIMIT           | --auth-limit           | 60          | maximum number of consecutive invalid access `TOKENS` from a single IP (-1 to disable) *plus*             |
-| PHOTOPRISM_AUTH_INTERVAL        | --auth-interval        | 10s         | average `DURATION` between invalid access tokens from a single IP (1-3600s) *plus*                        |
-| PHOTOPRISM_LOGIN_LIMIT          | --login-limit          | 10          | maximum number of consecutive failed `LOGINS` from a single IP (-1 to disable) *plus*                     |
-| PHOTOPRISM_LOGIN_INTERVAL       | --login-interval       | 1m0s        | average `DURATION` between failed logins from a single IP (1-3600s) *plus*                                |
-| PHOTOPRISM_IPS_LIMIT            | --ips-limit            | 3           | maximum number of malicious request `ATTEMPTS` before a client IP is blocked (-1 to disable) *plus*       |
-| PHOTOPRISM_IPS_INTERVAL         | --ips-interval         | 1h0m0s      | average `DURATION` between malicious request attempts from a single IP (1-86400s) *plus*                  |
-| PHOTOPRISM_HTTP_CSP             | --http-csp             |             | HTTP Content-Security-Policy (CSP) `HEADER` *plus*                                                        |
-| PHOTOPRISM_HTTP_CTO             | --http-cto             | nosniff     | HTTP X-Content-Type-Options `HEADER` *plus*                                                               |
-| PHOTOPRISM_HTTP_COOP            | --http-coop            | same-origin | HTTP Cross-Origin-Opener-Policy (COOP) `HEADER` *plus*                                                    |
-| PHOTOPRISM_HTTP_REFERRER_POLICY | --http-referrer-policy | same-origin | HTTP Referrer-Policy `HEADER` *plus*                                                                      |
-| PHOTOPRISM_HTTP_FRAME_OPTIONS   | --http-frame-options   | DENY        | HTTP X-Frame-Options `HEADER` *plus*                                                                      |
-| PHOTOPRISM_HTTP_MODE            | --http-mode            |             | Web server `MODE` (debug, release, test)                                                                  |
-| PHOTOPRISM_HTTP_COMPRESSION     | --http-compression     |             | enabled compression `METHODS` in order of preference (gzip, zstd, none), e.g. "zstd,gzip"                 |
-| PHOTOPRISM_HTTP_HEADER_TIMEOUT  | --http-header-timeout  | 15s         | timeout for reading request headers as `DURATION`                                                         |
-| PHOTOPRISM_HTTP_HEADER_BYTES    | --http-header-bytes    | 1048576     | maximum request header size in `BYTES`                                                                    |
-| PHOTOPRISM_HTTP_IDLE_TIMEOUT    | --http-idle-timeout    | 3m0s        | timeout for idle keep-alive connections as `DURATION`                                                     |
-| PHOTOPRISM_HTTP_CACHE_PUBLIC    | --http-cache-public    | false       | allows static content to be cached by a CDN or caching proxy                                              |
-| PHOTOPRISM_HTTP_CACHE_MAXAGE    | --http-cache-maxage    | 2592000     | time in `SECONDS` until cached content expires                                                            |
-| PHOTOPRISM_HTTP_VIDEO_MAXAGE    | --http-video-maxage    | 21600       | time in `SECONDS` until cached videos expire                                                              |
-| PHOTOPRISM_HTTP_HOST            | --http-host            | 0.0.0.0     | Web server `IP` address or Unix domain socket, e.g. unix:/var/run/photoprism.sock?force=true&mode=660     |
-| PHOTOPRISM_HTTP_PORT            | --http-port            | 2342        | Web server port `NUMBER`, ignored for Unix domain sockets                                                 |
-| PHOTOPRISM_HTTP_HOSTNAME        | --http-hostname        |             | serve requests for this `HOSTNAME` only *plus*                                                            |
+| Environment                     | CLI Flag               | Default     | Description                                                                                                         |
+|:--------------------------------|:-----------------------|:------------|:--------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_DISABLE_TLS          | --disable-tls          | false       | disables HTTPS/TLS even if the site URL starts with https:// and a certificate or TLS email is configured           |
+| PHOTOPRISM_DEFAULT_TLS          | --default-tls          | false       | uses a self-signed HTTPS/TLS certificate if no other certificate is available                                       |
+| PHOTOPRISM_TLS_EMAIL            | --tls-email            |             | `EMAIL` address to obtain an HTTPS certificate from Let's Encrypt, which must reach port 443                        |
+| PHOTOPRISM_TLS_CERT             | --tls-cert             |             | public HTTPS certificate `FILENAME` (.crt), ignored for Unix domain sockets and with automatic HTTPS                |
+| PHOTOPRISM_TLS_KEY              | --tls-key              |             | private HTTPS key `FILENAME` (.key), ignored for Unix domain sockets and with automatic HTTPS                       |
+| PHOTOPRISM_DISABLE_STS          | --disable-sts          | false       | disables HTTP Strict-Transport-Security (STS) header                                                                |
+| PHOTOPRISM_STS_SECONDS          | --sts-seconds          | 31536000    | `TIME` for the browser to remember that the site is to be accessed only via HTTPS (0 to disable) *plus*             |
+| PHOTOPRISM_STS_SUBDOMAINS       | --sts-subdomains       | false       | applies rule to all subdomains *plus*                                                                               |
+| PHOTOPRISM_STS_PRELOAD          | --sts-preload          | false       | allows submission to Google's HSTS preload service *plus*                                                           |
+| PHOTOPRISM_AUTH_LIMIT           | --auth-limit           | 60          | maximum number of consecutive invalid access `TOKENS` from a single IP (-1 to disable) *plus*                       |
+| PHOTOPRISM_AUTH_INTERVAL        | --auth-interval        | 10s         | average `DURATION` between invalid access tokens from a single IP (1-3600s) *plus*                                  |
+| PHOTOPRISM_LOGIN_LIMIT          | --login-limit          | 10          | maximum number of consecutive failed `LOGINS` from a single IP (-1 to disable) *plus*                               |
+| PHOTOPRISM_LOGIN_INTERVAL       | --login-interval       | 1m0s        | average `DURATION` between failed logins from a single IP (1-3600s) *plus*                                          |
+| PHOTOPRISM_DOWNLOAD_LIMIT       | --download-limit       | 2000        | maximum number of `DOWNLOADS` at once from a single IP, an archive takes at least 1/20 of it (-1 to disable) *plus* |
+| PHOTOPRISM_DOWNLOAD_INTERVAL    | --download-interval    | 5ms         | average `DURATION` between downloads from a single IP (1ms-1m) *plus*                                               |
+| PHOTOPRISM_IPS_LIMIT            | --ips-limit            | 3           | maximum number of malicious request `ATTEMPTS` before a client IP is blocked (-1 to disable) *plus*                 |
+| PHOTOPRISM_IPS_INTERVAL         | --ips-interval         | 1h0m0s      | average `DURATION` between malicious request attempts from a single IP (1-86400s) *plus*                            |
+| PHOTOPRISM_HTTP_CSP             | --http-csp             |             | HTTP Content-Security-Policy (CSP) `HEADER` *plus*                                                                  |
+| PHOTOPRISM_HTTP_CTO             | --http-cto             | nosniff     | HTTP X-Content-Type-Options `HEADER` *plus*                                                                         |
+| PHOTOPRISM_HTTP_COOP            | --http-coop            | same-origin | HTTP Cross-Origin-Opener-Policy (COOP) `HEADER` *plus*                                                              |
+| PHOTOPRISM_HTTP_REFERRER_POLICY | --http-referrer-policy | same-origin | HTTP Referrer-Policy `HEADER` *plus*                                                                                |
+| PHOTOPRISM_HTTP_FRAME_OPTIONS   | --http-frame-options   | DENY        | HTTP X-Frame-Options `HEADER` *plus*                                                                                |
+| PHOTOPRISM_HTTP_MODE            | --http-mode            |             | Web server `MODE` (debug, release, test)                                                                            |
+| PHOTOPRISM_HTTP_COMPRESSION     | --http-compression     |             | enabled compression `METHODS` in order of preference (gzip, zstd, none), e.g. "zstd,gzip"                           |
+| PHOTOPRISM_HTTP_HEADER_TIMEOUT  | --http-header-timeout  | 15s         | timeout for reading request headers as `DURATION`                                                                   |
+| PHOTOPRISM_HTTP_HEADER_BYTES    | --http-header-bytes    | 1048576     | maximum request header size in `BYTES`                                                                              |
+| PHOTOPRISM_HTTP_IDLE_TIMEOUT    | --http-idle-timeout    | 3m0s        | timeout for idle keep-alive connections as `DURATION`                                                               |
+| PHOTOPRISM_HTTP_CACHE_PUBLIC    | --http-cache-public    | false       | allows static content to be cached by a CDN or caching proxy                                                        |
+| PHOTOPRISM_HTTP_CACHE_MAXAGE    | --http-cache-maxage    | 2592000     | time in `SECONDS` until cached content expires                                                                      |
+| PHOTOPRISM_HTTP_VIDEO_MAXAGE    | --http-video-maxage    | 21600       | time in `SECONDS` until cached videos expire                                                                        |
+| PHOTOPRISM_HTTP_HOST            | --http-host            | 0.0.0.0     | Web server `IP` address or Unix domain socket, e.g. unix:/var/run/photoprism.sock?force=true&mode=660               |
+| PHOTOPRISM_HTTP_PORT            | --http-port            | 2342        | Web server port `NUMBER`, ignored for Unix domain sockets                                                           |
+| PHOTOPRISM_HTTP_HOSTNAME        | --http-hostname        |             | serve requests for this `HOSTNAME` only *plus*                                                                      |
 
 ### Database Connection
 
@@ -299,7 +305,7 @@
 ### Face Recognition
 
 !!! info ""
-    Changing the face model requires running `photoprism faces migrate`. Leaving the distance thresholds unset is recommended since they are calibrated for the configured face model. A range that fits one embedding model does not transfer to another. Higher values cluster more aggressively and produce more false positives. After changing any of the clustering parameters or after migration, run `photoprism faces update --force`: it clusters what is unassigned and matches every face against the clusters again, so an automatically matched face may end up in a different cluster while a face that you assigned manually keeps its assignment.
+    Changing the face model requires running `photoprism faces migrate`. Leaving the distance thresholds unset is recommended since they are calibrated for the configured face model. A range that fits one embedding model does not transfer to another. Higher values cluster more aggressively and produce more false positives. After changing any of the clustering parameters, run `photoprism faces update --force`: it clusters what is unassigned and matches every face against the clusters again, so an automatically matched face may end up in a different cluster while a face that you assigned manually keeps its assignment. A completed migration already runs these passes itself.
 
 We recommend that only advanced users change the detector, model, or clustering parameters:
 
@@ -308,7 +314,7 @@ We recommend that only advanced users change the detector, model, or clustering 
 | PHOTOPRISM_XMP_FACES               | --xmp-faces               | false                                                           | imports face regions and names from XMP metadata as people markers                                                                                  |
 | PHOTOPRISM_FACE_RUN                | --face-run                | auto                                                            | `WHEN` face detection and recognition should run (auto, always, on-index, newly-indexed, on-schedule, on-demand, manual, never)                     |
 | PHOTOPRISM_FACE_DETECTOR           | --face-detector           | yunet                                                           | face detection model `NAME` (auto, yunet, none), derived from the face model unless named                                                           |
-| PHOTOPRISM_FACE_DETECTOR_THREADS   | --face-detector-threads   | auto                                                            | face detection thread `COUNT` per indexing worker, derived from the CPU cores when unset                                                            |
+| PHOTOPRISM_FACE_DETECTOR_THREADS   | --face-detector-threads   | auto                                                            | intra-op thread `COUNT` of the shared face detection session, derived from the usable CPUs and indexing workers when unset                          |
 | PHOTOPRISM_FACE_SIZE               | --face-size               | 25                                                              | minimum size of faces in `PIXELS` (10-10000)                                                                                                        |
 | PHOTOPRISM_FACE_SIZE_RETRY         | --face-size-retry         | 10 (20 where a crop can reach no further than 1920, off at 720) | minimum size of faces in `PIXELS` when a picture would otherwise have none, -1 to disable                                                           |
 | PHOTOPRISM_FACE_SCORE              | --face-score              | 65                                                              | minimum face `QUALITY` score (1-100; -1 to disable), calibrated per detector when unset                                                             |
@@ -316,7 +322,7 @@ We recommend that only advanced users change the detector, model, or clustering 
 | PHOTOPRISM_FACE_MIGRATE_SCORE      | --face-migrate-score      | 50                                                              | minimum face `QUALITY` score (1-100) while a migration re-detects them, -1 disables the check                                                       |
 | PHOTOPRISM_FACE_OVERLAP            | --face-overlap            | 42                                                              | face area overlap threshold in `PERCENT` (1-100)                                                                                                    |
 | PHOTOPRISM_FACE_MODEL              | --face-model              | sface                                                           | face embedding model `NAME` (auto, sface, none), changed with photoprism faces migrate                                                              |
-| PHOTOPRISM_FACE_MODEL_THREADS      | --face-model-threads      | auto                                                            | face embedding thread `COUNT`, derived from the CPU cores when unset                                                                                |
+| PHOTOPRISM_FACE_MODEL_THREADS      | --face-model-threads      | auto                                                            | face embedding thread `COUNT`, derived from the usable CPUs when unset                                                                              |
 | PHOTOPRISM_FACE_CLUSTER_SIZE       | --face-cluster-size       | 112                                                             | minimum size of automatically clustered faces in embedding source `PIXELS` (20-10000), calibrated per face model when unset                         |
 | PHOTOPRISM_FACE_CLUSTER_SCORE      | --face-cluster-score      | 85                                                              | minimum `QUALITY` score of automatically clustered faces (1-100; -1 to disable), calibrated per detector when unset                                 |
 | PHOTOPRISM_FACE_CLUSTER_CORE       | --face-cluster-core       | 5                                                               | `NUMBER` of faces forming a cluster core (2-100)                                                                                                    |

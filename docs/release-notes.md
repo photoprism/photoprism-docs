@@ -6,7 +6,7 @@
 <!-- Our [preview builds](getting-started/updates.md#development-preview) give you early access to [additional features and enhancements](https://github.com/orgs/photoprism/projects/5) that will be part of the next stable release. Thank you to everyone who [supports us as a member](https://www.photoprism.app/editions/#compare), contributes [pull requests](https://docs.photoprism.app/developer-guide/pull-requests/), or helps us [test the changes](https://github.com/photoprism/photoprism/issues?q=is%3Aissue%20state%3Aopen%20label%3Aplease-test)! [Learn more ›](getting-started/updates.md#development-preview) -->
 
 ### Development Preview
-<span class="build">Build 261220-206bbce1b</span>
+<span class="build">Build 261223-0b3d1d45a</span>
 
 This release makes PhotoPrism faster and more efficient, especially on devices with limited resources. Built-in [🤖 AI models](https://github.com/photoprism/photoprism/issues/5978) index your pictures in less time while using less CPU, [large images](https://github.com/photoprism/photoprism/issues/5988) need less memory to process, and [VA-API transcoding](https://github.com/photoprism/photoprism/issues/5955) performance has been improved. When running in a container, the default settings now also take [CPU and memory limits](https://github.com/photoprism/photoprism/issues/5889) into account.
 

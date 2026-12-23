@@ -63,7 +63,7 @@ dialog and pick a different *Sort Order* there.
 | [Calendar](../organize/calendar.md) | Smart albums grouped by year and month              | Oldest First   |
 
 Available sort orders are *Newest First*, *Oldest First*, *Recently Added*, *Picture Title*, *File Name*, *File Size*,
-*Video Duration*, and *Most Relevant*.
+*Video Duration*, and *Relevance*.
 
 !!! tldr ""
     These values can also be set directly in the `settings.yml` file in your config folder. [Learn more ›](../../getting-started/config-files/settings.md#albums)

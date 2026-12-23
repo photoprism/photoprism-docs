@@ -38,6 +38,22 @@ Additionally, you can open your photos/videos in *fullscreen mode* and start a s
 
 ## Sort Order
 
-The sort button (:material-sort-variant:) at the end of the search field opens a menu with the sort orders available on the current page. Each entry has two arrows: :material-arrow-down: sorts in the order its name describes, for example the newest pictures or the names from A to Z first, and :material-arrow-up: reverses it. Clicking an entry sorts in the order it describes, and clicking the selected entry again reverses the direction. The button shows the arrow of the current direction, and each page remembers the order you chose.
+Click the sort button (:material-sort-variant:) at the end of the search field to choose how the current page is sorted. Selecting an option applies its usual order, for example the newest pictures, names from A to Z, or the largest files first. Click the same option again to reverse the order. Each page remembers your choice.
 
-Photo pages offer *Newest*, *Title*, *File Name*, *File Size*, *Video Duration*, *Recently Added*, and *Recently Edited*. The [Archive](../organize/archive.md) adds *Recently Archived*, and the other pages, except [Review](../organize/review.md), add *Visual Similarity* and *Most Relevant*. Album pages offer *Name*, *Favorites*, *Location*, and *Recently Added*, plus *Newest* for [Moments](../organize/moments.md), [Calendar](../organize/calendar.md), and [Folders](../organize/folders.md), and *Recently Edited* for [Albums](../organize/albums.md). The [Labels](../organize/labels.md) page offers *Most Relevant*, *Name*, and *Photo Count*. When sorted by *Newest*, albums without a year are listed last in both directions.
+You can also select a direction with the arrows next to each option. The sort button shows the arrow of the current direction:
+
+| Option                                                     | :material-arrow-down:               | :material-arrow-up:             |
+|------------------------------------------------------------|-------------------------------------|---------------------------------|
+| Newest, Recently Added, Recently Edited, Recently Archived | Most recent first                   | Oldest first                    |
+| Title, Name, File Name, Location                           | A to Z                              | Z to A                          |
+| File Size, Video Duration, Photo Count                     | Smallest, shortest, or fewest first | Largest, longest, or most first |
+| Favorites                                                  | Favorites last                      | Favorites first                 |
+| Relevance                                                  | Least relevant first                | Most relevant first             |
+
+Which options are available depends on the page:
+
+- **Pictures:** Newest, Title, File Name, File Size, Video Duration, Recently Added, and Recently Edited. Most pages also offer Visual Similarity and Relevance, and the [Archive](../organize/archive.md) offers Recently Archived.
+- **Albums:** Name, Favorites, Location, and Recently Added. [Albums](../organize/albums.md) can also be sorted by Recently Edited, and [Moments](../organize/moments.md), [Calendar](../organize/calendar.md), and [Folders](../organize/folders.md) by Newest.
+- **[Labels](../organize/labels.md):** Relevance, Name, and Photo Count.
+
+Albums without a year are always listed last when you sort by Newest, and albums without a location when you sort by Location.

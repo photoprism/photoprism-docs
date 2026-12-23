@@ -39,7 +39,7 @@ What's new?
 - Search: [Improved requests with an invalid UID filter to return an empty result](https://docs.photoprism.app/user-guide/search/filters/)
 - Search: [RAW files without a preview image no longer appear under *Review*](https://docs.photoprism.app/user-guide/organize/review/)
 - Thumbs: [Reduced memory usage when processing large images](https://github.com/photoprism/photoprism/issues/5988)
-- Videos: [Improved VA-API transcoding performance](https://github.com/photoprism/photoprism/issues/5955)
+- Videos: [Improved VA-API transcoding performance](https://github.com/photoprism/photoprism/issues/5955) by [@jvalskis](https://github.com/jvalskis)
 - Videos: [Added a warning when a hardware encoder cannot be started](https://docs.photoprism.app/getting-started/troubleshooting/docker/#hardware-transcoding)
 - Videos: [Added a log warning when transcoding stops due to insufficient memory](https://docs.photoprism.app/getting-started/troubleshooting/performance/#memory)
 - Metadata: [Fixed Google Pixel photos being detected as animated](https://github.com/photoprism/photoprism/issues/5936) by [@omerdduran](https://github.com/omerdduran)
@@ -61,6 +61,9 @@ What's new?
 - Security: [Upgraded the MySQL/MariaDB driver from v1.10.1 to v1.11.0 (2 GHSA fixes)](https://github.com/go-sql-driver/mysql/releases/tag/v1.11.0)
 - Security: [Upgraded `golang.org/x/net` from v0.62.0 to v0.65.0 (2 CVE fixes)](https://pkg.go.dev/vuln/GO-2026-7051)
 - Translations: [Improved Central Kurdish (Sorani), which now uses the language code `ckb`](https://github.com/photoprism/photoprism/issues/5962)
+
+!!! info ""
+    Missing [user interface translations](https://docs.photoprism.app/developer-guide/translations-weblate/) have been generated with the help of DeepL and Google Translate. Native speakers are [welcome to help us improve them](https://docs.photoprism.app/developer-guide/translations-weblate/) where needed.
 
 ### October 29, 2026
 <span class="build">Build 261029-963b58c50</span>
@@ -105,9 +108,6 @@ What's new?
 - Security: [Upgraded `libheif` from v1.23.5 to v1.23.7 (23 GHSA fixes)](https://github.com/photoprism/photoprism/issues/5928)
 - Security: [Upgraded Go from v1.27.1 to v1.27.3 (11 CVE fixes)](https://github.com/golang/go/issues?q=milestone%3AGo1.27.3)
 - Security: [Upgraded ONNX Runtime from v1.29.1 to v1.31.0](https://github.com/photoprism/photoprism/issues/5922)
-
-!!! info ""
-    Missing [user interface translations](https://docs.photoprism.app/developer-guide/translations-weblate/) have been generated with the help of DeepL and Google Translate. Native speakers are [welcome to help us improve them](https://docs.photoprism.app/developer-guide/translations-weblate/) where needed.
 
 ### October 7, 2026
 <span class="build">Build 261007-65faaae5d</span>

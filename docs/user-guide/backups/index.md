@@ -8,7 +8,7 @@ At a minimum, a backup of PhotoPrism should include the files in [your *original
 
 ## Scheduled Backups
 
-The default configuration creates daily database backups and retains up to 3 SQL dumps. You can change the schedule, enabled backup types, and retention limits in the [backup configuration](../../getting-started/config-options.md#backup).
+The default configuration creates daily database backups. It keeps the 7 newest SQL dumps, the newest dump of each of the last 7 days with backups, and all dumps of the most recent day. Dumps of earlier days are compressed. You can change the schedule, enabled backup types, and retention limits in the [backup configuration](../../getting-started/config-options.md#backup).
 
 Older SQL dumps are only removed when a new one is created. If database backups are disabled or `PHOTOPRISM_BACKUP_RETAIN` is set to a negative value, all existing dumps are kept. Data you delete remains in older dumps until they are removed.
 
@@ -22,7 +22,7 @@ If you are using Docker Compose, you can run the following command [in a termina
 docker compose exec photoprism photoprism backup -i -f
 ```
 
-By default, a backup is created in a driver-specific subdirectory such as `storage/backup/mysql/[YYYY-MM-DD].sql` or `storage/backup/sqlite/[YYYY-MM-DD].sql`. Omit `-f` if you do not want to overwrite an existing file with the same name. You can change the backup base folder with [`PHOTOPRISM_BACKUP_PATH`](../../getting-started/config-options.md#backup).
+By default, a backup is created in a driver-specific subdirectory such as `storage/backup/mysql/[YYYY-MM-DD_hhmmss].sql` or `storage/backup/sqlite3/[YYYY-MM-DD_hhmmss].sql`. Omit `-f` if you do not want to overwrite an existing file with the same name. You can change the backup base folder with [`PHOTOPRISM_BACKUP_PATH`](../../getting-started/config-options.md#backup).
 
 If you are using Podman on a Red Hat-compatible Linux distribution, replace `docker compose` with `podman-compose`.
 

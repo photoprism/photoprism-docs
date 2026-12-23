@@ -13,8 +13,8 @@ You can change the *theme* and *language* of the user interface and define a *st
 To make PhotoPrism suit your individual needs, the following sections and features can be enabled or disabled.
 Disabled sections do not appear in the main navigation.
 
-!!! tip "Preview Builds"
-    In our [preview builds](../../getting-started/updates.md#development-preview), each switch's description in the web interface says exactly what it shows or allows:
+!!! tip "What the Switches Do"
+    Each switch's description in the web interface says exactly what it shows or allows:
 
     - Switches for sections, such as *Albums*, *Folders*, *Media*, *Calendar*, *Moments* and *Library*, remove the section from the navigation.
     - *Delete*, *Archive*, *Share*, *Edit* and *Batch Edit* are also checked by the server, so apps and other API clients cannot perform these actions while they are disabled. Existing share links keep working and can still be deleted. *Delete* does not cover WebDAV; use [read-only mode](../../getting-started/config-options.md#feature-flags) if you do not want files to be changed at all.

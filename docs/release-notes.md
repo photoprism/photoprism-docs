@@ -12,7 +12,7 @@ This [release](https://github.com/photoprism/photoprism/releases/tag/261223-0b3d
 
 You can now [↕️ reverse the sort order](https://docs.photoprism.app/user-guide/search/views/#sort-order) of photos, albums, and labels, thanks to [@omerdduran](https://github.com/omerdduran). Database [💾 backups](https://docs.photoprism.app/user-guide/backups/) are [kept for a number of recent days](https://github.com/photoprism/photoprism/issues/5986), with [older ones being compressed](https://github.com/photoprism/photoprism/issues/5987) to save storage. This release also includes fixes for [search](https://docs.photoprism.app/user-guide/search/filters/), [metadata handling](https://docs.photoprism.app/user-guide/library/metadata/), and [regional languages](https://docs.photoprism.app/user-guide/organize/places/) such as Brazilian Portuguese, as well as updates to [Go](https://github.com/golang/go/issues?q=milestone%3AGo1.27.5) and our [Ubuntu base image](https://github.com/photoprism/photoprism/issues/5923).
 
-Before updating, please take a moment to read the upgrade notes below. A special thank you to all [our members](https://www.photoprism.app/editions/#compare), [contributors](https://docs.photoprism.app/developer-guide/), and [testers](https://github.com/photoprism/photoprism/issues?q=is%3Aissue%20state%3Aopen%20label%3Aplease-test) who helped make this release possible! 🌈✨
+Before updating, please take a moment to read the upgrade notes below. A special thank you to all [our members](https://www.photoprism.app/editions/#compare) and [contributors](https://docs.photoprism.app/developer-guide/) who helped make this release possible! 🌈✨
 
 Upgrade Notes
 

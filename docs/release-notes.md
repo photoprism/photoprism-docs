@@ -42,7 +42,7 @@ What's new?
 - Videos: [Improved VA-API transcoding performance](https://github.com/photoprism/photoprism/issues/5955)
 - Videos: [Added a warning when a hardware encoder cannot be started](https://docs.photoprism.app/getting-started/troubleshooting/docker/#hardware-transcoding)
 - Videos: [Added a log warning when transcoding stops due to insufficient memory](https://docs.photoprism.app/getting-started/troubleshooting/performance/#memory)
-- Videos: [Improved downloads to return an error if a video is unavailable](https://github.com/photoprism/photoprism/issues/5960)
+- Videos: [Improved downloads to return an error if a video is unavailable](https://github.com/photoprism/photoprism/commit/863d547da)
 - Metadata: [Fixed Google Pixel photos being detected as animated](https://github.com/photoprism/photoprism/issues/5936) by [@omerdduran](https://github.com/omerdduran)
 - Metadata: [Fixed southern and western GPS positions from older ExifTool JSON files](https://docs.photoprism.app/user-guide/library/metadata/)
 - CLI: [Fixed finishing an interrupted face migration with `faces migrate`](https://github.com/photoprism/photoprism/issues/5945)

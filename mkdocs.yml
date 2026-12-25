@@ -61,6 +61,7 @@ nav:
       - Video Transcoding: getting-started/advanced/transcoding.md
       - Using Kubernetes: getting-started/advanced/kubernetes.md
       - Docker Security: getting-started/advanced/docker-security.md
+      - Using Fail2ban: getting-started/advanced/fail2ban.md
       - Docker Volumes: getting-started/advanced/docker-volumes.md
       - Backup Guide: getting-started/advanced/backups.md
       - Database Setup: getting-started/advanced/databases.md

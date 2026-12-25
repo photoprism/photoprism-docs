@@ -35,11 +35,12 @@ You can use the following config options to specify the URL of an external CDN a
 
 Browsers only let a script read responses from another origin, i.e. another scheme, host, or port, if that server allows it with [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) headers. PhotoPrism adds the headers static assets need when they are served through a CDN. For the API, you can use the following config options, for example if you develop a web app on another origin that uses the PhotoPrism API:
 
-| Environment             | CLI Flag       | Default                                                                               | Description                                                                                 |
-|-------------------------|----------------|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| PHOTOPRISM_CORS_ORIGIN  | --cors-origin  |                                                                                       | origin `URL` allowed to make cross-origin requests (leave blank to disable, * to allow all) |
-| PHOTOPRISM_CORS_HEADERS | --cors-headers | Accept, Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location | one or more `HEADERS` that browsers should see when performing a cross-origin request       |
-| PHOTOPRISM_CORS_METHODS | --cors-methods | GET, HEAD, OPTIONS                                                                    | one or more `METHODS` that may be used when performing a cross-origin request               |
+| Environment             | CLI Flag       | Default                                                                       | Description                                                                                                              |
+|-------------------------|----------------|-------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| PHOTOPRISM_CORS_ORIGIN  | --cors-origin  |                                                                               | origin `URL` allowed to make cross-origin requests (leave blank to disable, * to allow all)                              |
+| PHOTOPRISM_CORS_HEADERS | --cors-headers | Accept, Range                                                                 | request `HEADERS` that cross-origin requests may send, e.g. Authorization, Content-Type and X-Auth-Token for API clients |
+| PHOTOPRISM_CORS_EXPOSE  | --cors-expose  | Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location | response `HEADERS` that scripts on the allowed origin may read                                                           |
+| PHOTOPRISM_CORS_METHODS | --cors-methods | GET, HEAD, OPTIONS                                                            | one or more `METHODS` that may be used when performing a cross-origin request                                            |
 
 `PHOTOPRISM_CORS_ORIGIN` accepts the following values:
 
@@ -50,7 +51,21 @@ Browsers only let a script read responses from another origin, i.e. another sche
 
 CORS headers do not grant access by themselves: a script still needs valid credentials, e.g. an [access token](../developer-guide/api/auth.md) in a request header, which must also be allowed with `PHOTOPRISM_CORS_HEADERS`.
 
-`PHOTOPRISM_CORS_HEADERS` lists the request headers that cross-origin requests may send, with `Accept, Range` as default, e.g. add `Authorization, Content-Type, X-Auth-Token` for API clients. The response headers that scripts on the allowed origin may read are configured with the `PHOTOPRISM_CORS_EXPOSE` option, which defaults to `Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location`. While `PHOTOPRISM_CORS_ORIGIN` is set, the sign-in endpoint `POST /api/v1/session` only accepts requests with `Content-Type: application/json`, so scripts must send this header, e.g. `curl -H 'Content-Type: application/json' -d '{"username": "...", "password": "..."}'`, and web apps that sign in from the allowed origin need `Content-Type` in `PHOTOPRISM_CORS_HEADERS`. The OAuth token endpoint keeps accepting form-encoded requests.
+Browsers ask the server which request methods and headers are allowed before they send certain requests. `PHOTOPRISM_CORS_METHODS` and `PHOTOPRISM_CORS_HEADERS` are the answer to these preflight requests, while `PHOTOPRISM_CORS_EXPOSE` lists the response headers that scripts may read. The defaults are sufficient for reading public files. A web app that signs in and uses the API to browse and edit pictures needs additional values, for example:
+
+```yaml
+services:
+  photoprism:
+    environment:
+      PHOTOPRISM_CORS_ORIGIN: "https://app.example.com"
+      PHOTOPRISM_CORS_METHODS: "GET, HEAD, OPTIONS, POST, PUT, PATCH, DELETE"
+      PHOTOPRISM_CORS_HEADERS: "Accept, Authorization, Content-Type, X-Auth-Token"
+      PHOTOPRISM_CORS_EXPOSE: "Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location, X-Count, X-Limit, X-Offset"
+```
+
+This also applies to mobile apps whose interface is a web page with an origin of its own, e.g. `capacitor://localhost`. Native apps and the web interface of your instance do not need these options.
+
+While `PHOTOPRISM_CORS_ORIGIN` is set, the sign-in endpoint `POST /api/v1/session` only accepts requests with `Content-Type: application/json`, so scripts must send this header, e.g. `curl -H 'Content-Type: application/json' -d '{"username": "...", "password": "..."}'`, and web apps that sign in from the allowed origin need `Content-Type` in `PHOTOPRISM_CORS_HEADERS`. The OAuth token endpoint keeps accepting form-encoded requests.
 
 ## CDN Providers
 

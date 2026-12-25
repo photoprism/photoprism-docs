@@ -29,6 +29,8 @@ If a local password has been set for [such an account](../../getting-started/adv
 photoprism passwd --rm [username]
 ```
 
+Changing or removing a password ends the login sessions of the account and disconnects its [connected apps](../settings/account.md#connected-apps), while its [app passwords](client-credentials.md#app-passwords) and [client access tokens](client-credentials.md#access-tokens) remain valid.
+
 ## Managing User Accounts
 
 As an alternative to the [web user interface](index.md), you can [run the following commands in a terminal](../../getting-started/docker-compose.md#command-line-interface) to perform tasks such as adding, viewing, editing and deleting user accounts:
@@ -92,7 +94,11 @@ Either change also ends the sessions of the account and disconnects its apps, wh
 
 An account keeps the provider stored for it, including one that the edition you run does not support, for example `ldap` after switching to the Community Edition. Such an account cannot sign in with its password, while its existing sessions, connected apps, app passwords and client credentials keep working, so set its provider to `none` if it should be blocked.
 
-For accounts that sign in with OpenID Connect, setting the provider to `none` is also how you [release the Subject ID](../../getting-started/advanced/openid-connect.md#deleting-accounts) before deleting an account.
+For accounts that sign in with OpenID Connect, setting the provider to `none` is also how you [release the Subject ID](../../getting-started/advanced/openid-connect.md#deleting-accounts) before deleting an account. If registration is enabled, the same person can then sign in again with a new account. To block an account without releasing its Subject ID, disable its login or set its role to `none` instead:
+
+```bash
+photoprism users mod --role none [username]
+```
 
 ### Creating a New Account
 
@@ -164,6 +170,9 @@ You can combine it with these flags to change the output format and the maximum 
 
 !!! tldr ""
     Run `photoprism audit reset --yes` to clear all audit logs and reset the database table to a clean state. This cannot be undone, so [create a backup](../backups/index.md) first if you need to keep them.
+
+!!! tldr ""
+    To block IP addresses after too many failed attempts, you can [evaluate the logs with Fail2ban](../../getting-started/advanced/fail2ban.md).
 
 ## Session Management
 

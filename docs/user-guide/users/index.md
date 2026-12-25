@@ -46,4 +46,4 @@ To view session details, click :material-magnify:.
 To delete a session, click :material-delete:.
 
 !!! info ""
-    When a password or privilege level changes, PhotoPrism invalidates that user's other active sessions to protect the account.
+    When the password or an access setting of an account changes, e.g. its role, PhotoPrism ends its other login sessions and disconnects its [connected apps](../settings/account.md#connected-apps). [App passwords](client-credentials.md#app-passwords) and [client access tokens](client-credentials.md#access-tokens) remain valid and can be deleted separately.

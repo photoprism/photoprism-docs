@@ -25,7 +25,7 @@ Entries that are assigned to **all** selected pictures are listed first. Each en
 - Click a partially assigned label or album chip **once** to assign it to **all** selected pictures.
 - Click the same chip **again** to remove that label or album from **all** selected pictures.
 
-You can assign additional labels or albums using the input field:
+The *Albums* field is only shown to accounts that may change albums. You can assign additional labels or albums using the input field:
 
 - Start typing to search existing labels and albums.
 - If the name does not exist yet, a new label or album will be created automatically.

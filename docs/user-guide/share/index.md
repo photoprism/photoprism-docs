@@ -55,6 +55,9 @@ Then
 !!!tip ""
     You can create additional links with different secrets and expiry dates by clicking :material-link-plus:.
 
+!!! info "Expiry Date"
+    The expiry date determines how long a link can be used to open the shared content, not how long the sessions started with it are valid. As when [deleting a link](#delete-sharing-link), sessions that visitors have already started are not ended when the link expires, although access to the shared content may end before the session does.
+
 ## Delete Sharing Link ##
 
 1. Go to *Albums*

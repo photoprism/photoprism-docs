@@ -90,6 +90,7 @@ Below are the names of the config options that you can set in the `options.yml` 
 | OIDCUsername   | string | --oidc-username   |
 | OIDCWebDAV     | bool   | --oidc-webdav     |
 | DisableOIDC    | bool   | --disable-oidc    |
+| OAuthApps      | string | --oauth-apps      |
 | SessionMaxAge  | int64  | --session-maxage  |
 | SessionTimeout | int64  | --session-timeout |
 | SessionCache   | int64  | --session-cache   |
@@ -109,10 +110,12 @@ Below are the names of the config options that you can set in the `options.yml` 
 |:----------------|:-------|:-------------------|
 | ConfigPath      | string | --config-path      |
 | OriginalsPath   | string | --originals-path   |
+| OriginalsCase   | string | --originals-case   |
 | OriginalsLimit  | int    | --originals-limit  |
 | ResolutionLimit | int    | --resolution-limit |
 | UsersPath       | string | --users-path       |
 | StoragePath     | string | --storage-path     |
+| StorageCase     | string | --storage-case     |
 | StorageFree     | string | --storage-free     |
 | ImportPath      | string | --import-path      |
 | ImportDest      | string | --import-dest      |
@@ -121,6 +124,8 @@ Below are the names of the config options that you can set in the `options.yml` 
 | UploadAllow     | string | --upload-allow     |
 | UploadArchives  | bool   | --upload-archives  |
 | UploadLimit     | int    | --upload-limit     |
+| UploadMaxAge    | int64  | --upload-maxage    |
+| UploadWorkers   | int    | --upload-workers   |
 | CachePath       | string | --cache-path       |
 | TempPath        | string | --temp-path        |
 | AssetsPath      | string | --assets-path      |
@@ -221,6 +226,7 @@ Below are the names of the config options that you can set in the `options.yml` 
 | CdnVideo        | bool   | --cdn-video        |
 | CORSOrigin      | string | --cors-origin      |
 | CORSHeaders     | string | --cors-headers     |
+| CORSExpose      | string | --cors-expose      |
 | CORSMethods     | string | --cors-methods     |
 
 ### Networking
@@ -343,6 +349,9 @@ Below are the names of the config options that you can set in the `options.yml` 
 | VisionKey      | string | --vision-key      |
 | VisionSchedule | string | --vision-schedule |
 | VisionFilter   | string | --vision-filter   |
+| OnnxProvider   | string | --onnx-provider   |
+| LabelsModel    | string | --labels-model    |
+| NsfwModel      | string | --nsfw-model      |
 | DetectNSFW     | bool   | --detect-nsfw     |
 | XMPFaces       | bool   | --xmp-faces       |
 | FaceRun        | string | --face-run        |

@@ -361,7 +361,7 @@ When [indexing a media library](../user-guide/library/originals.md), many files 
 
 We therefore recommend not setting a hard memory limit unless you are familiar with memory management and understand the implications. Instead, you should [reduce the number of indexing workers](config-options.md#indexing) and [limit file size and resolution](config-options.md#storage) if you are low on resources or want to limit memory usage for other reasons. Also make sure you have [at least 4 GB of swap](troubleshooting/docker.md#adding-swap) configured.
 
-If you do set a memory limit, PhotoPrism detects it and sets the memory limit of the Go runtime to 90% of it. You can set a different value with the `GOMEMLIMIT` environment variable, or disable this with `GOMEMLIMIT=off`. The Go memory limit tells the runtime to free unused memory more often as it approaches that value, which reduces the risk of the container being stopped. It does not cover memory used by native libraries and external tools such as libvips, ONNX Runtime, or FFmpeg, so the limit itself should still leave some headroom:
+If you do set a memory limit, PhotoPrism detects it and sets the memory limit of the Go runtime to 90% of it. You can set a different value with the `GOMEMLIMIT` environment variable, or disable this with `GOMEMLIMIT=off`. The Go memory limit tells the runtime to free unused memory more often as it approaches that value, which reduces the risk of the container being stopped. It does not cover memory used by native libraries and external tools such as libvips, ONNX Runtime, or FFmpeg, so the limit itself should still leave some headroom. The following example sets a limit of 8 GB, as well as a Go memory limit that is lower than the default of 90%, which is only needed if you want to leave more memory for these tools:
 
 ```yaml
 services:
@@ -371,7 +371,7 @@ services:
         limits:
           memory: 8G
     environment:
-      GOMEMLIMIT: "7200MiB"
+      GOMEMLIMIT: "6GiB"
 ```
 
 A CPU limit is also detected automatically, so you do not need to set `GOMAXPROCS`. The default number of [indexing workers](config-options.md#indexing) and other CPU-based defaults follow the limit.
@@ -498,7 +498,7 @@ We recommend going through the [checklist provided](troubleshooting/index.md#app
 
 ### Why is PhotoPrism getting stuck in a restart loop?
 
-This happens when Docker was configured to automatically restart services after failures.
+When the server fails to start, the container keeps running and starts it again after a delay that grows with each failed attempt, up to five minutes. Look for log messages such as *starting again in 64s after 7 failed start(s) in a row*: the error logged before them shows the cause. If the container itself stops, Docker may also restart it, depending on the restart policy you have configured.
 
 We recommend going through the [checklist for fatal server errors](troubleshooting/index.md#fatal-server-errors) and to verify that your computer meets the [system requirements](index.md#system-requirements).
 

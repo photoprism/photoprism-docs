@@ -133,7 +133,7 @@ Note that you do not need this composite ID to communicate with any of our API e
 | count   | int    | 1000             | Maximum number of *files* to be returned                                                                                                                       |
 | offset  | int    | 0                | File offset                                                                                                                                                    |
 | order   | string | added            | Sort order: `name`, `title`, `added`, `imported`, `edited`, `updated`, `archived`, `newest`, `oldest`, `size`, `similar`, `duration`, `relevance`, or `random` |
-| reverse | bool   | true             | Reverses the sort order, except for `random` (in our preview builds)                                                                                           |
+| reverse | bool   | true             | Reverses the sort order, except for `random`                                                                                                                   |
 | merged  | bool   | true             | Merges consecutive *files* that belong to the same photo into a single result, see above for an explanation                                                    |
 
 #### Search Filters

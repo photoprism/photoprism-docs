@@ -66,3 +66,5 @@ If 2FA has been enabled for your account, you can disable it by navigating to [*
     ```bash
     photoprism users mod --disable-2fa [username]
     ```
+
+Two-factor authentication stays enabled when an account is blocked and later enabled again, for example by setting its [authentication provider](cli.md#disabling-login-vs-provider-none) to `none` and back to `local`. Once 2FA has been disabled, it must be [set up](#setup) again before it can be used.

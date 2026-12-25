@@ -28,6 +28,8 @@ GPS coordinates and altitude are read from a sidecar and take precedence over th
 
 Names you have assigned to faces in Adobe Bridge, Lightroom, digiKam, ACDSee, or Windows can be imported as [people](../organize/people.md) markers instead of being entered again in PhotoPrism. This works with both standalone sidecar files and XMP embedded in the original, and must be enabled first with [*Import Faces from XMP*](../settings/advanced.md#import-faces-from-xmp).
 
+If you have imported face regions from Microsoft apps such as Windows Photo Gallery with a release before [December 23, 2026](../../release-notes.md#december-23-2026), they may be in the wrong place on rotated photos. Perform a [complete rescan](originals.md#when-should-complete-rescan-be-selected) or run `photoprism faces index` [in a terminal](../../getting-started/docker-compose.md#command-line-interface) to correct them, as indexing without this option skips unchanged files.
+
 #### :material-tag-multiple: Subject
 
 The terms in the sidecar's `dc:subject` list — the "Keywords" panel in Adobe applications — populate the *Subject* field, where multi-word terms are kept as they were written. They remain searchable and are matched against your existing [labels](../organize/labels.md).

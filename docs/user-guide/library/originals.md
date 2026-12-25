@@ -31,6 +31,8 @@ If you select this option, all files in the *originals* folder will be re-indexe
 
 We recommend performing a complete rescan after major updates to take advantage of new search filters and sorting options. Be sure to [read the notes for each release](../../release-notes.md) to see what changes have been made and if they might affect your library, for example, because of the file types you have or because new search features have been added. If you encounter problems that you cannot solve otherwise (i.e. before reporting a bug), please also try a rescan and see if it solves the problem.
 
+For example, a complete rescan is required after updating to our [December 23, 2026 release](../../release-notes.md#december-23-2026) if Google Pixel photos were indexed as animated images, or if [faces imported from Microsoft apps](metadata.md#face-regions) are marked in the wrong place. To save time, you can select only the folder that contains these pictures.
+
 !!! tldr ""
     Manually entered information such as labels, people, titles or captions will not be modified when indexing, even if you perform a "complete rescan".
 
@@ -51,7 +53,7 @@ By default, a library rescan is also triggered automatically after a safety dela
 
 ## Free Storage Threshold
 
-To prevent the *storage* volume from filling up completely — which can interrupt operation and cause errors or data loss — PhotoPrism can pause indexing, [importing](import.md), and [uploads](upload.md) when free disk space falls below a configured threshold. The same check also applies to [WebDAV](../sync/webdav.md) uploads, ZIP downloads, account avatars, thumbnail generation, and video transcoding.
+To prevent the *storage* volume from filling up completely — which can interrupt operation and cause errors or data loss — PhotoPrism can pause indexing, [importing](import.md), and [uploads](upload.md) when free disk space falls below a configured threshold. The same check also applies to [WebDAV](../sync/webdav.md) uploads, ZIP downloads, account avatars, video transcoding, [database backups](../backups/index.md), and the generation of thumbnails, including those created on demand while browsing.
 
 This runtime check is **disabled by default**, because the underlying probe cannot reliably report free space on some filesystems — for example network mounts, FUSE layers, and container overlays — where a false low reading would wrongly block writes. Any [storage limit configured with `PHOTOPRISM_FILES_QUOTA`](../../getting-started/config-options.md#storage) continues to be enforced regardless.
 

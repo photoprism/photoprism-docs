@@ -293,6 +293,7 @@ In case the application logs do not contain anything helpful:
 - [ ] Some thumbnails could not be created because you didn't [configure at least 4 GB of swap](docker.md#adding-swap)
 - [ ] Your browser cannot communicate properly with the server, e.g. because a [reverse proxy](../proxies/index.md), VPN, or CDN is configured incorrectly (check its configuration and try without)
 - [ ] Your proxy, router, or [firewall](firewall.md) has a request rate limit, so some requests fail
+- [ ] `PHOTOPRISM_PREVIEW_ACCESS` is set to `"session"`, but your app does not send an [authentication header](../../developer-guide/api/thumbnails.md#requiring-a-session) when it loads images, your reverse proxy removes cookies, or you use the same hostname for several instances or for both HTTP and HTTPS (change the configuration, or set the value to `"token"`)
 - [ ] There are other network problems caused by a [firewall](firewall.md), router, or unstable connection
 - [ ] An ad blocker or other plugins block requests (disable them or add an exception)
 - [ ] You are connected to the wrong server, VPN, CDN, or a DNS record has not been updated yet

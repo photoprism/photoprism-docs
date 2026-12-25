@@ -15,7 +15,7 @@ Like most commercial image hosting services, we have chosen to implement a **coo
 In addition to better performance, a major advantage of cookie-free thumbnails is that they can be easily integrated into a content delivery network (CDN), since there is no need to check cookies or add other complex logic on edge servers.
 
 !!! example ""
-    Since most users only have one domain/host name and modern web applications can store [authentication tokens](auth.md) in *localStorage*, our Thumbnail Image API does not currently require or use cookies.
+    Since most users only have one domain/host name and modern web applications can store [authentication tokens](auth.md) in *localStorage*, our Thumbnail Image API does not require or use cookies by default.
 
 ### Preview Tokens
 
@@ -25,6 +25,15 @@ Preview tokens are one of two media tokens; see [Preview & Download Tokens](toke
 - **Otherwise, one token per user account**, copied to the sessions that account opens. Visitors who follow a share link instead receive a token belonging to their session alone, which expires with it.
 
 Outside public mode, a token is accepted only while at least one session holding it is still active, so it is released when the account's last session ends, and rotating an account's token invalidates the URLs that carry the previous one. Because the token is part of the URL, the same picture then has a different preview URL for each account.
+
+#### Requiring a Session
+
+By default, the token in the URL is all that is needed to load a thumbnail or video. If `PHOTOPRISM_PREVIEW_ACCESS` is set to `session`, the request must also come from a signed-in session of the user to whom the token belongs. Any session of this user qualifies:
+
+- Browsers send the session cookie that is set at sign-in, so `PHOTOPRISM_SESSION_COOKIE` must be enabled as well.
+- Apps and other API clients send the same [authentication header](auth.md) as with other requests, for example `X-Auth-Token` or `Authorization: Bearer`.
+
+`session` cannot be combined with a [CDN or public caching](../../getting-started/using-a-cdn.md), and has no effect in public mode. Previews are also not displayed when PhotoPrism is embedded in a page on another site.
 
 #### Shared Tokens & CDNs
 
@@ -40,7 +49,7 @@ Digital copies are as good as originals: Once shared and downloaded, such images
 
 Any form of protection we could provide would essentially be "snake oil", could be circumvented, and would have a negative impact on the user experience, such as disabling the browser cache or context menu.
 
-Thumbnail and video URLs are capability URLs: they are authorized by the SHA1 hash together with the token they contain, not by an app session or a cookie. The [user roles](../../user-guide/users/roles.md) that govern access to the app and its other API endpoints therefore do not apply to these paths, which is what makes them cacheable and CDN-friendly in the first place. Treat a preview URL as usable by anyone who has it, for as long as its token is valid.
+Thumbnail and video URLs are capability URLs: unless you [require a session](#requiring-a-session), they are authorized by the SHA1 hash together with the token they contain, not by an app session or a cookie. The [user roles](../../user-guide/users/roles.md) that govern access to the app and its other API endpoints therefore do not apply to these paths, which is what makes them cacheable and CDN-friendly in the first place. Treat a preview URL as usable by anyone who has it, for as long as its token is valid.
 
 For the highest level of protection, it is recommended to shield your private server from the public Internet. Always use **HTTPS, a VPN and/or ideally TLS client certificates** and make sure that only people you trust have access to your instance.
 

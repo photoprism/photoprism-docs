@@ -33,6 +33,8 @@ was issued to, which is why a fresh value appears on every request.
 This is also why the two tokens are not interchangeable, even though a download token is accepted for
 previews as well: it is the higher-value credential, since it authorizes originals.
 
+If [`PHOTOPRISM_PREVIEW_ACCESS`](thumbnails.md#requiring-a-session) is set to `session`, the preview token alone is not sufficient, and requests must additionally be authenticated.
+
 ## Disabled Downloads
 
 If downloads are disabled in the [settings](../../user-guide/settings/general.md#download), requests for original files are answered with status `403`, even with a valid download token. This applies to web sessions, [app passwords](../../user-guide/users/client-credentials.md#app-passwords), and other API clients alike. There are two exceptions:

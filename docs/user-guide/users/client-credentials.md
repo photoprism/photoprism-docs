@@ -52,6 +52,9 @@ You can then pass one or more of those scope names to `photoprism auth add` or `
 !!! note ""
     Clients that are authenticated with app passwords generally cannot change the account password or manage user accounts, even if you specify all scopes or use the wildcard `"*"` to allow all. These limitations are intended to prevent accidental changes, such as an app locking you out of your account. However, granting full access to untrusted apps is still not safe or recommended, and you should only allow the scopes that an app needs.
 
+!!! note ""
+    If [`PHOTOPRISM_PREVIEW_ACCESS`](../../developer-guide/api/thumbnails.md#requiring-a-session) is set to `"session"`, apps must also send the app password or access token when they load thumbnails and videos. If an app does not support this, set the option to `"token"`.
+
 ## Access Tokens
 
 If you do not specify a username as argument for the `photoprism auth add` command, a client access token will be generated (the same flags and scopes as above can be used to limit token authorization and lifetime):

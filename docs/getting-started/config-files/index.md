@@ -94,6 +94,8 @@ Below are the names of the config options that you can set in the `options.yml` 
 | SessionMaxAge  | int64  | --session-maxage  |
 | SessionTimeout | int64  | --session-timeout |
 | SessionCache   | int64  | --session-cache   |
+| SessionCookie  | bool   | --session-cookie  |
+| PreviewAccess  | string | --preview-access  |
 
 ### Logging
 

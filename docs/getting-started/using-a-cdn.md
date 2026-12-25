@@ -31,6 +31,9 @@ You can use the following config options to specify the URL of an external CDN a
     shown in the [config reference](config-options.md#web-server). Publicly cacheable content can be
     served by a CDN or caching proxy without accessing your instance if it is already cached.
 
+!!! note ""
+    Since a CDN cannot check whether a user is signed in, `PHOTOPRISM_PREVIEW_ACCESS` should be set to `"token"`, which is the default. Our [December 23, 2026 release](../release-notes.md#december-23-2026) does not start if a CDN is configured and the value is `"session"`.
+
 ## Cross-Origin Requests
 
 Browsers only let a script read responses from another origin, i.e. another scheme, host, or port, if that server allows it with [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) headers. PhotoPrism adds the headers static assets need when they are served through a CDN. For the API, you can use the following config options, for example if you develop a web app on another origin that uses the PhotoPrism API:

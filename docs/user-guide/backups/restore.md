@@ -28,6 +28,24 @@ Omit `-f` to avoid replacing an existing index. As with the backup command, you 
 docker compose exec photoprism photoprism restore -i [filename]
 ```
 
+### Compressed Backups
+
+Dumps of earlier days are [compressed automatically](index.md#scheduled-backups) and can be restored like any other. If you want to restore a specific one, specify its full name including `.gz`:
+
+```
+docker compose exec photoprism photoprism restore -i -f /photoprism/storage/backup/mysql/[YYYY-MM-DD_hhmmss].sql.gz
+```
+
+Releases before [December 23, 2026](../../release-notes.md#december-23-2026) cannot restore compressed dumps. If you need to return to an older release, decompress the dump first and then restore the resulting `.sql` file. The `-k` flag keeps the compressed file:
+
+```
+docker compose exec photoprism gunzip -k /photoprism/storage/backup/mysql/[YYYY-MM-DD_hhmmss].sql.gz
+```
+
+The subdirectory is `mysql` for MariaDB and `sqlite3` for SQLite. If you use a Docker volume for the *storage* folder, the backup folder may be named `backups` instead of `backup`. You can run `photoprism show config` to view the current `backup-database-path`.
+
+### What Is Restored
+
 Restoring the database also restores user accounts, passwords, sessions, and other settings stored in the index. If credentials have changed since the backup was created, sign in with the values from the restored backup.
 
 Before replacing an existing index with `-f`, we recommend testing the backup file, for example by restoring it on a separate test instance.

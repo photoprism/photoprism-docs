@@ -65,7 +65,9 @@ services:
 ```
 
 !!! note ""
-    We recommend that you keep the `PHOTOPRISM_DEFAULT_TLS` option enabled so that you can always connect securely over HTTPS even if there is a problem with your custom certificates.
+    We recommend that you keep the `PHOTOPRISM_DEFAULT_TLS` option enabled so that you can still connect over HTTPS with a self-signed certificate if your certificate files cannot be found.
+
+    If the files exist, but cannot be read or do not match each other, PhotoPrism does not start, since it never switches from HTTPS to unencrypted connections by itself. After changing your certificates, therefore check the [service logs](#viewing-docker-service-logs) for messages such as *private key does not match public key*.
 
 ### 4. Automatic Let's Encrypt Certificates
 

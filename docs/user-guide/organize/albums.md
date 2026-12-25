@@ -64,6 +64,9 @@ To set a cover image for an album:
 
 This will set the selected photo as the cover image for the album.
 
+!!! info "Private Pictures"
+    A cover you have selected yourself is kept until you choose another one, even if the picture is later marked as [private](private.md), archived, or removed from the album. It is also visible to people with whom you [share the album](../share/index.md).
+
 ## Delete an Album
 
 === "Context Menu"

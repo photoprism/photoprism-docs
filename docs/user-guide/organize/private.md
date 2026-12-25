@@ -17,6 +17,8 @@ By default, photos marked as private will not appear in the following sections:
 
 Private photos will be displayed in the private section, in user generated albums and within the file browser.
 
+Marking a picture as private does not change album covers you have [selected yourself](albums.md#change-album-cover). If a private picture should no longer be shown as the cover, including in shared albums, choose another one.
+
 !!! info ""
     In case you want private content to appear everywhere you can configure that in [Settings](../settings/general.md).
 

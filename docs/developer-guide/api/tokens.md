@@ -33,6 +33,13 @@ was issued to, which is why a fresh value appears on every request.
 This is also why the two tokens are not interchangeable, even though a download token is accepted for
 previews as well: it is the higher-value credential, since it authorizes originals.
 
+## Disabled Downloads
+
+If downloads are disabled in the [settings](../../user-guide/settings/general.md#download), requests for original files are answered with status `403`, even with a valid download token. This applies to web sessions, [app passwords](../../user-guide/users/client-credentials.md#app-passwords), and other API clients alike. There are two exceptions:
+
+- While [*Export*](../../user-guide/organize/export.md) is enabled, individual files can still be downloaded by accounts and clients that may use it.
+- In [public mode](../../getting-started/config-options.md#authentication), the setting only hides the download actions in the web interface.
+
 ## Configured Tokens
 
 `PHOTOPRISM_PREVIEW_TOKEN` and `PHOTOPRISM_DOWNLOAD_TOKEN` pin a value that the instance accepts in

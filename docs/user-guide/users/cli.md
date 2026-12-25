@@ -63,7 +63,6 @@ The `users add` and `users mod` commands support these flags to set or change ac
 | `--webdav`, `-w`                     | allow to sync files via WebDAV                               |
 | `--disable-2fa`                      | deactivate two-factor authentication                         |
 | `--upload-path value`, `-u value`    | upload files to this subfolder in Plus and Pro               |
-| `--scope SCOPES`, `-s SCOPES`        | set a user authorization scope in Pro                        |
 | `--attr ATTRIBUTES`, `-a ATTRIBUTES` | set custom user attributes in Pro                            |
 | `--base-path value`, `-d value`      | restrict search to this originals folder in Pro              |
 

@@ -29,7 +29,7 @@ If a local password has been set for [such an account](../../getting-started/adv
 photoprism passwd --rm [username]
 ```
 
-Changing or removing a password ends the login sessions of the account and disconnects its [connected apps](../settings/account.md#connected-apps), while its [app passwords](client-credentials.md#app-passwords) and [client access tokens](client-credentials.md#access-tokens) remain valid.
+Changing or removing a password ends the login sessions of the account and disconnects its [connected apps](../settings/account.md#connected-apps), while its [app passwords](client-credentials.md#app-passwords) and [client access tokens](client-credentials.md#access-tokens) remain valid. If you use the command above, a running instance applies this once its [session cache](#session-management) expires.
 
 ## Managing User Accounts
 

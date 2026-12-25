@@ -10,7 +10,7 @@ At a minimum, a backup of PhotoPrism should include the files in [your *original
 
 The default configuration creates daily database backups. It keeps the 7 newest SQL dumps, the newest dump of each of the last 7 days with backups, and all dumps of the most recent day. Dumps of earlier days are compressed to `.sql.gz` files. You can change the schedule, enabled backup types, and retention limits in the [backup configuration](../../getting-started/config-options.md#backup).
 
-If you create several backups per day, `PHOTOPRISM_BACKUP_RETAIN` applies to all of them, including those you create manually. For example, with a value of `14` and two backups per day, both backups of the last 7 days are kept, as well as the newest backup of each of the 7 days before that. Days without backups do not count.
+If you create several backups per day, `PHOTOPRISM_BACKUP_RETAIN` applies to all of them, including those you create manually without specifying a filename. For example, with a value of `14` and two backups per day, both backups of the last 7 days are kept, as well as the newest backup of each of the 7 days before that. Days without backups do not count.
 
 Older SQL dumps are only removed when a new one is created. If database backups are disabled or `PHOTOPRISM_BACKUP_RETAIN` is set to a negative value, all existing dumps are kept. Data you delete remains in older dumps until they are removed.
 

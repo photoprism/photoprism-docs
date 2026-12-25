@@ -59,8 +59,8 @@ services:
     environment:
       PHOTOPRISM_CORS_ORIGIN: "https://app.example.com"
       PHOTOPRISM_CORS_METHODS: "GET, HEAD, OPTIONS, POST, PUT, PATCH, DELETE"
-      PHOTOPRISM_CORS_HEADERS: "Accept, Authorization, Content-Type, X-Auth-Token"
-      PHOTOPRISM_CORS_EXPOSE: "Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location, X-Count, X-Limit, X-Offset"
+      PHOTOPRISM_CORS_HEADERS: "Accept, Range, Authorization, Content-Type, X-Auth-Token"
+      PHOTOPRISM_CORS_EXPOSE: "Accept-Ranges, Content-Disposition, Content-Encoding, Content-Range, Location, X-Count, X-Limit, X-Offset, X-Preview-Token, X-Download-Token"
 ```
 
 This also applies to mobile apps whose interface is a web page with an origin of its own, e.g. `capacitor://localhost`. Native apps and the web interface of your instance do not need these options.

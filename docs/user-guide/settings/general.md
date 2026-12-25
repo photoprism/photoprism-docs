@@ -18,7 +18,7 @@ Disabled sections do not appear in the main navigation.
 
     - Switches for sections, such as *Albums*, *Folders*, *Media*, *Calendar*, *Moments* and *Library*, remove the section from the navigation.
     - *Delete*, *Archive*, *Share*, *Edit* and *Batch Edit* are also checked by the server, so apps and other API clients cannot perform these actions while they are disabled. While *Share* is disabled, existing share links cannot be opened. They are kept, can still be deleted, and work again once *Share* is enabled. *Delete* does not cover WebDAV; use [read-only mode](../../getting-started/config-options.md#feature-flags) if you do not want files to be changed at all.
-    - *Download* is also checked by the server, except in [public mode](../../getting-started/config-options.md#authentication), so original files cannot be downloaded through apps and other API clients either.
+    - *Download* is also checked by the server, so it applies to apps and other API clients as well. While *Export* is enabled, accounts that may use it can still download individual files. In [public mode](../../getting-started/config-options.md#authentication), individual files can always be downloaded.
     - The other switches only change what the web interface shows.
     - *Edit* covers picture details such as title, description, date and location. Labels, people, albums and the private flag can still be changed.
     - *Favorites* also hides every control that marks a picture as a favorite, such as the star on cards and the switch in the *Edit* dialog. Stars on albums, labels and people remain.

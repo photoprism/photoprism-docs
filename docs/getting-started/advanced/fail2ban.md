@@ -28,7 +28,7 @@ Create the file `/etc/fail2ban/filter.d/photoprism.conf` with the following cont
 
 ```ini
 [Definition]
-failregex = ^(?:\{"log":")?time=\\?"[^"\\]*\\?" level=(?:warning|error) msg=\\?"audit: <ADDR> › (?:session \w+|webdav|oauth2) › (?:login|confirm password)(?: as '[^']*')? › (?:[^›]+ › )*(?:invalid (?:password|credentials|passcode|client id|client secret)|account not found)
+failregex = ^(?:\{"log":")?time=\\?"[^"\\]*\\?" level=(?:warning|error) msg=\\?"audit: <ADDR> › (?:session \w+|webdav|oauth2) › (?:login|confirm password)(?: as '[^']*')? › (?:[^›]+ › )*(?:invalid (?:password|credentials|passcode|client id|client secret)|account not found|LDAP Result Code 49\b)
 ```
 
 It only counts results that indicate wrong credentials. Errors reported by an [OpenID Connect](openid-connect.md) provider, for example, are not included, since they can have other causes.
@@ -47,6 +47,7 @@ Then create the file `/etc/fail2ban/jail.d/photoprism.conf`. This example blocks
 [photoprism]
 enabled  = true
 filter   = photoprism
+backend  = auto
 logpath  = /var/lib/docker/containers/*/*-json.log
 maxretry = 5
 findtime = 10m
@@ -54,7 +55,7 @@ bantime  = 1h
 action   = iptables-allports[name=photoprism, chain=DOCKER-USER]
 ```
 
-The path applies to the default `json-file` [logging driver](https://docs.docker.com/engine/logging/configure/). The `DOCKER-USER` [chain](https://docs.docker.com/engine/network/packet-filtering-firewalls/) is required because Docker forwards connections to containers without passing them through the rules for the server itself. With this setting, a blocked address can no longer reach any container on the server.
+The path applies to the default `json-file` [logging driver](https://docs.docker.com/engine/logging/configure/). The `DOCKER-USER` [chain](https://docs.docker.com/engine/network/packet-filtering-firewalls/) is required because Docker forwards connections to containers without passing them through the rules for the server itself. With this setting, a blocked address can no longer reach any container on the server. If your reverse proxy runs directly on the server instead of in a container, use `chain=INPUT`.
 
 Since containers get a new log file when they are recreated, for example during an update, reload Fail2ban afterwards. The same command activates your configuration:
 

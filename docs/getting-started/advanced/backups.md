@@ -7,7 +7,7 @@ At a minimum, a backup of PhotoPrism should include the files in [your *original
 
 ## Scheduled Backups
 
-By default, [PhotoPrism 240523-923ee0cf7](../../release-notes.md#may-23-2024) and newer versions automatically create daily database backups for you, with up to 3 copies being retained. The schedule, the type of backups, and the number of backups to be retained can be [changed in the configuration](../config-options.md#backup).
+By default, [PhotoPrism 240523-923ee0cf7](../../release-notes.md#may-23-2024) and newer versions automatically create daily database backups for you. By default, the 7 newest backups, the newest backup of each of the last 7 days with backups, and all backups of the most recent day are kept. The schedule, the type of backups, and the number of backups to be retained can be [changed in the configuration](../config-options.md#backup).
 
 ## Backup Command
 

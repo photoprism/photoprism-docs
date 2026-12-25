@@ -106,30 +106,30 @@ Below are the names of the config options that you can set in the `options.yml` 
 
 ### Storage
 
-| Name            | Type   | CLI Flag           |
-|:----------------|:-------|:-------------------|
-| ConfigPath      | string | --config-path      |
-| OriginalsPath   | string | --originals-path   |
-| OriginalsCase   | string | --originals-case   |
-| OriginalsLimit  | int    | --originals-limit  |
-| ResolutionLimit | int    | --resolution-limit |
-| UsersPath       | string | --users-path       |
-| StoragePath     | string | --storage-path     |
-| StorageCase     | string | --storage-case     |
-| StorageFree     | string | --storage-free     |
-| ImportPath      | string | --import-path      |
-| ImportDest      | string | --import-dest      |
-| ImportAllow     | string | --import-allow     |
-| UploadNSFW      | bool   | --upload-nsfw      |
-| UploadAllow     | string | --upload-allow     |
-| UploadArchives  | bool   | --upload-archives  |
-| UploadLimit     | int    | --upload-limit     |
-| UploadMaxAge    | int64  | --upload-maxage    |
-| UploadWorkers   | int    | --upload-workers   |
-| CachePath       | string | --cache-path       |
-| TempPath        | string | --temp-path        |
-| AssetsPath      | string | --assets-path      |
-| ModelsPath      | string | --models-path      |
+| Name            | Type    | CLI Flag           |
+|:----------------|:--------|:-------------------|
+| ConfigPath      | string  | --config-path      |
+| OriginalsPath   | string  | --originals-path   |
+| OriginalsCase   | string  | --originals-case   |
+| OriginalsLimit  | int     | --originals-limit  |
+| ResolutionLimit | int     | --resolution-limit |
+| UsersPath       | string  | --users-path       |
+| StoragePath     | string  | --storage-path     |
+| StorageCase     | string  | --storage-case     |
+| StorageFree     | float64 | --storage-free     |
+| ImportPath      | string  | --import-path      |
+| ImportDest      | string  | --import-dest      |
+| ImportAllow     | string  | --import-allow     |
+| UploadNSFW      | bool    | --upload-nsfw      |
+| UploadAllow     | string  | --upload-allow     |
+| UploadArchives  | bool    | --upload-archives  |
+| UploadLimit     | int     | --upload-limit     |
+| UploadMaxAge    | int64   | --upload-maxage    |
+| UploadWorkers   | int     | --upload-workers   |
+| CachePath       | string  | --cache-path       |
+| TempPath        | string  | --temp-path        |
+| AssetsPath      | string  | --assets-path      |
+| ModelsPath      | string  | --models-path      |
 
 ### Sidecar Files
 
@@ -317,7 +317,7 @@ Below are the names of the config options that you can set in the `options.yml` 
 | Name                | Type   | CLI Flag                |
 |:--------------------|:-------|:------------------------|
 | DownloadToken       | string | --download-token        |
-| DownloadTokenMaxAge | int    | --download-token-maxage |
+| DownloadTokenMaxAge | int64  | --download-token-maxage |
 | PreviewToken        | string | --preview-token         |
 
 ### Preview Images

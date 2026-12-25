@@ -38,7 +38,7 @@ previews as well: it is the higher-value credential, since it authorizes origina
 If downloads are disabled in the [settings](../../user-guide/settings/general.md#download), requests for original files are answered with status `403`, even with a valid download token. This applies to web sessions, [app passwords](../../user-guide/users/client-credentials.md#app-passwords), and other API clients alike. There are two exceptions:
 
 - While [*Export*](../../user-guide/organize/export.md) is enabled, individual files can still be downloaded by accounts and clients that may use it.
-- In [public mode](../../getting-started/config-options.md#authentication), the setting only hides the download actions in the web interface.
+- In [public mode](../../getting-started/config-options.md#authentication), individual files can still be downloaded, while ZIP archives and album downloads are refused.
 
 ## Configured Tokens
 

@@ -123,6 +123,10 @@ The config option `PHOTOPRISM_OIDC_USERNAME` allows you to change the [preferred
 
 [Learn more ›](#can-i-configure-a-custom-claim-for-the-preferred-username)
 
+### Microsoft Entra ID
+
+The userinfo endpoint of [Microsoft Entra ID](https://entra.microsoft.com/) does not return a `preferred_username`. PhotoPrism therefore takes claims that are missing there from the ID token, which contains the `preferred_username` if the `profile` scope is requested, as is the case by default. It usually is the sign-in name of the user, e.g. `jane.doe@example.com`, from which the username `jane.doe` is generated for a new account. Existing accounts keep their usernames.
+
 ## Existing Accounts
 
 [Super admins](../../user-guide/users/roles.md) can manually connect existing user accounts[^3] under [*Settings > Users*](../../user-guide/users/index.md) by changing the authentication to *OIDC* and then setting the *Subject ID* to match the account identifier from the configured [Identity Provider](#identity-providers):

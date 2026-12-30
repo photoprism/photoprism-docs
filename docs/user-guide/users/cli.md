@@ -64,6 +64,7 @@ The `users add` and `users mod` commands support these flags to set or change ac
 | `--no-login`, `-l`                   | disable login on the web interface                           |
 | `--webdav`, `-w`                     | allow to sync files via WebDAV                               |
 | `--disable-2fa`                      | deactivate two-factor authentication                         |
+| `--username USERNAME`                | change the login USERNAME (`users mod` only)                 |
 | `--upload-path value`, `-u value`    | upload files to this subfolder in Plus and Pro               |
 | `--attr ATTRIBUTES`, `-a ATTRIBUTES` | set custom user attributes in Pro                            |
 | `--base-path value`, `-d value`      | restrict search to this originals folder in Pro              |
@@ -112,6 +113,17 @@ If you do not specify an initial password with the `-p` flag, you will be prompt
 
 !!! example ""
     See [Roles and Permissions](roles.md) for the account roles you can set with `--role`, and which of them your edition provides.
+
+### Restoring a Deleted Account
+
+Deleting an account disables it, but does not erase it. When you restore it, the same account becomes available again, including its profile details, such as *About* and *Location*, its personal settings, and its two-factor authentication. Its password is also kept unless you set a new one with the `-p` flag, except for accounts that sign in with [OpenID Connect](../../getting-started/advanced/openid-connect.md), from which a local password is removed. Only the values you specify when restoring it are changed.
+
+An account should therefore only be restored for the same person. To create an account for someone else, choose a different *username*. If you want to reuse the name, rename the old account before you delete it:
+
+```bash
+photoprism users mod --username bob-old bob
+photoprism users rm bob-old
+```
 
 ### Viewing Account Details
 

@@ -159,7 +159,7 @@ photoprism passwd --rm [username]
 
 ### Deleting Accounts
 
-Deleted accounts remain linked to the *Subject ID*, so logging in via *OIDC* is no longer possible and no new account can be registered for the same *Subject ID* either.
+Deleted accounts remain linked to the *Subject ID*, so logging in via *OIDC* is no longer possible and no new account can be registered for the same *Subject ID* either. This is intentional, since users whose account has been deleted by an admin could otherwise regain access by registering again if [`PHOTOPRISM_OIDC_REGISTER`](../config-options.md#authentication) is enabled.
 
 If you wish to change the connected user account or create a new account instead, you must therefore [change the authentication](../../user-guide/users/index.md#editing-user-details) of the old account e.g. to *None* before [deleting it](../../user-guide/users/index.md#deleting-a-user):
 
@@ -167,7 +167,9 @@ If you wish to change the connected user account or create a new account instead
 photoprism users mod --auth=none [username]
 ```
 
-To restore a previously deleted account, admins can follow the same steps as for [creating a new account](../../user-guide/users/cli.md#creating-a-new-account) with the same *username* through the [Admin Web UI](../../user-guide/users/index.md#adding-a-new-user) or the [`photoprism users add`](../../user-guide/users/cli.md#creating-a-new-account) command. You will then be asked if you want to restore the account.
+Only do this if the user should be able to sign in with another account or register again.
+
+To restore a previously deleted account, admins can run the [`photoprism users add`](../../user-guide/users/cli.md#restoring-a-deleted-account) command with the same *username*. You will then be asked if you want to restore the account, which remains linked to the *Subject ID*. If you add the user again through the [Admin Web UI](../../user-guide/users/index.md#deleting-a-user) instead, the account is restored without asking, and the details you enter, including the *Authentication*, replace the previous ones.
 
 [Learn more ›](../../user-guide/users/cli.md#creating-a-new-account)
 

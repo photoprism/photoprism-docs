@@ -34,9 +34,9 @@ Super admins can reset another user's password without knowing the current one. 
 
 ![Screenshot](img/users-delete-2502.jpg){ class="shadow" }
 
-Deleting a user signs the account out on all devices, including its app passwords, and disables it. The account record is intentionally kept, since pictures, albums, and links may still refer to it, and so that the account can be restored. Pictures the user has uploaded are not deleted. [Links](../share/index.md) the user has created keep working until they expire or are deleted.
+Deleting a user signs the account out on all devices, including its app passwords, and disables it. The account record is intentionally kept for auditing and because pictures, albums, links, and logs may still refer to it. It also prevents users whose account has been deleted by an admin from regaining access by registering again, for example with [OpenID Connect](../../getting-started/advanced/openid-connect.md#deleting-accounts), and allows admins to [restore the account](cli.md#restoring-a-deleted-account). Pictures the user has uploaded are not deleted. [Links](../share/index.md) the user has created keep working until they expire or are deleted.
 
-If you add a user with the *username* of a deleted account, that account is [restored](cli.md#restoring-a-deleted-account), including its profile and settings. For a different person, choose another *username* instead.
+If you add a user with the *username* of a deleted account, that account is restored without asking, including its profile and personal settings, while the details you enter, such as the role and authentication, replace the previous ones. For a different person, choose another *username* instead.
 
 ## Managing Sessions
 

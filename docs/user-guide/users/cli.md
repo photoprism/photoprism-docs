@@ -42,7 +42,7 @@ As an alternative to the [web user interface](index.md), you can [run the follow
 | `photoprism users add [options] [username]` | Adds a new user account                      |
 | `photoprism users show [username]`          | Displays user account information            |
 | `photoprism users mod [options] [username]` | Modifies an existing user account            |
-| `photoprism users rm [username]`            | Removes a user account                       |
+| `photoprism users rm [username]`            | Deletes a user account (can be restored)     |
 | `photoprism users reset --yes`              | Removes all accounts and resets the database |
 
 !!! tldr ""
@@ -115,7 +115,7 @@ If you do not specify an initial password with the `-p` flag, you will be prompt
 
 ### Restoring a Deleted Account
 
-Deleting an account disables it, but does not erase it. When you restore it, the same account becomes available again, including its profile details, such as *About* and *Location*, its personal settings, and its two-factor authentication. Its password is also kept unless you set a new one with the `-p` flag, except for accounts that sign in with [OpenID Connect](../../getting-started/advanced/openid-connect.md), from which a local password is removed. Only the values you specify when restoring it are changed.
+Deleting an account disables it, but [intentionally does not erase it](index.md#deleting-a-user). When you restore it, the same account becomes available again, including its profile details, such as *About* and *Location*, its personal settings, and its two-factor authentication. Its password is also kept unless you set a new one with the `-p` flag, except for accounts that sign in with [OpenID Connect](../../getting-started/advanced/openid-connect.md), from which a local password is removed. When you use the command, only the values you specify are changed. If you add the user again through the [Admin Web UI](index.md#deleting-a-user) instead, all details in the form replace the previous ones.
 
 An account should therefore only be restored for the same person. To create an account for someone else, choose a different *username*.
 

@@ -34,7 +34,7 @@ Super admins can reset another user's password without knowing the current one. 
 
 ![Screenshot](img/users-delete-2502.jpg){ class="shadow" }
 
-Deleting a user signs the account out on all devices, including its app passwords, and disables it. The account record is kept, and pictures the user has uploaded are not deleted. [Links](../share/index.md) the user has created keep working until they expire or are deleted.
+Deleting a user signs the account out on all devices, including its app passwords, and disables it. The account record is intentionally kept, since pictures, albums, and links may still refer to it, and so that the account can be restored. Pictures the user has uploaded are not deleted. [Links](../share/index.md) the user has created keep working until they expire or are deleted.
 
 If you add a user with the *username* of a deleted account, that account is [restored](cli.md#restoring-a-deleted-account), including its profile and settings. For a different person, choose another *username* instead.
 

@@ -143,6 +143,8 @@ PhotoPrism updates the profile of a user with the details from your [Identity Pr
 
 Except for the name and profile picture, changes that users make in their [account settings](../../user-guide/settings/account.md) are therefore replaced at the next sign-in if the provider sends a different value. We recommend changing such details with the provider instead.
 
+The country can be a two-letter code such as `DE` or a name such as `Germany`. If PhotoPrism does not recognize it, the country remains unchanged.
+
 Which details are sent depends on the provider and on the requested scopes, which you can change with `PHOTOPRISM_OIDC_SCOPES`.
 
 ## Existing Accounts

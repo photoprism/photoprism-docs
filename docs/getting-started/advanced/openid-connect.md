@@ -127,6 +127,24 @@ The config option `PHOTOPRISM_OIDC_USERNAME` allows you to change the [preferred
 
 The userinfo endpoint of [Microsoft Entra ID](https://entra.microsoft.com/) does not return a `preferred_username`. PhotoPrism therefore takes claims that are missing there from the ID token, which contains the `preferred_username` if the `profile` scope is requested, as is the case by default. It usually is the sign-in name of the user, e.g. `jane.doe@example.com`, from which the username `jane.doe` is generated for a new account. Existing accounts keep their usernames.
 
+## Profile Details
+
+PhotoPrism updates the profile of a user with the details from your [Identity Provider](#identity-providers) each time they sign in with OpenID Connect. Details that the provider does not send remain unchanged:
+
+| Details                                        | Updated When Signing In                                    |
+|------------------------------------------------|------------------------------------------------------------|
+| Display name, given name, and family name      | Yes, unless the user has changed the name in PhotoPrism    |
+| Email                                          | Yes, if the provider has verified the address[^2]          |
+| Nickname, website, profile URL, and birth date | Yes                                                        |
+| Location and country                           | Yes, if the provider supports the `address` scope          |
+| Language and time zone                         | Yes                                                        |
+| Profile picture                                | Only if the user does not have one yet                     |
+| Username                                       | No, it is only set for [new accounts](#preferred-username) |
+
+Except for the name and profile picture, changes that users make in their [account settings](../../user-guide/settings/account.md) are therefore replaced at the next sign-in if the provider sends a different value. We recommend changing such details with the provider instead.
+
+Which details are sent depends on the provider and on the requested scopes, which you can change with `PHOTOPRISM_OIDC_SCOPES`.
+
 ## Existing Accounts
 
 [Super admins](../../user-guide/users/roles.md) can manually connect existing user accounts[^3] under [*Settings > Users*](../../user-guide/users/index.md) by changing the authentication to *OIDC* and then setting the *Subject ID* to match the account identifier from the configured [Identity Provider](#identity-providers):

@@ -41,6 +41,8 @@ significantly more accurate labels and descriptive captions, you can connect a [
 Cloud](ai/ollama-cloud.md), or the [OpenAI API](ai/using-openai.md) at any time — including for pictures that have already been indexed.
 When self-hosting, we recommend a server with a GPU, as generating results takes much longer without one.
 
+Labels are also assigned if their names appear in the title, caption, subject, or keywords of a picture. If you do not want this, for example because you use detailed AI captions, we recommend [choosing the sources](settings/library.md#labels) before you start indexing.
+
 [Learn more ›](ai/index.md)
 
 ## Setting up Your Devices

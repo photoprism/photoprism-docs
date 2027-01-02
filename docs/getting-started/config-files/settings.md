@@ -101,6 +101,19 @@ Stack:
   Name: false
 ```
 
+#### Labels
+
+These settings determine which texts [assign existing labels](../../user-guide/settings/library.md#labels) to your pictures when they are indexed or edited. All of them are enabled by default, also if the section or a value is missing:
+
+```yaml
+Labels:
+  Sources:
+    Title: true
+    Caption: true
+    Subject: true
+    Keywords: true
+```
+
 ### Download
 
 The following settings allow you to configure file downloads through the user interface:

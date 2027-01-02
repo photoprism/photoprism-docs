@@ -7,6 +7,7 @@ PhotoPrism uses labels to classify images.
 Other tools use the term tags instead of labels.
 Labels are set automatically when adding new photos.
 You can manually add new labels or edit/remove the ones that have been created by us.
+Under [*Settings > Content*](../settings/library.md#labels), you can choose whether labels are also assigned based on the title, caption, subject, and keywords of a picture.
 
 In *Labels* you find all labels of your photos and videos.
 You can star labels by clicking :material-star:. Starred labels will be listed first.

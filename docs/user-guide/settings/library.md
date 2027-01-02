@@ -5,6 +5,10 @@
 !!! info ""
     Some of these settings are only visible to users with [Super Admin](../users/roles.md#admin) privileges.
 
+## Search
+
+In this section, you can disable list view and the display of titles and captions in search results.
+
 ## Index
 
 #### :material-eye: Quality Filter
@@ -63,9 +67,32 @@ If stacking by *Sequential Name* has been enabled, files with e.g. the following
 - `/2018/IMG_1234 copy.jpg` `/2018/IMG_1234 copy 1.jpg` `/2018/IMG_1234 copy 2.jpg`
 - `/2018/IMG_1234 (-2.7)` `/2018/IMG_1234 (+3.3).jpg` `/2018/IMG_1234(-2.7).jpg`  `/2018/IMG_1234(+3.3).jpg`
 
-## Search
+## Labels
 
-In this section, you can disable list view and the display of titles and captions in search results.
+When your pictures are indexed or edited, PhotoPrism compares the following texts with the names of your [labels](../organize/labels.md) and assigns those it finds. This never creates new labels. Turn off a source if it assigns labels that you do not find useful, for example because detailed captions contain many common words:
+
+* :material-format-title: **Title** uses matching words in the title
+* :material-text: **Caption** uses matching words in the caption, including [generated captions](../ai/index.md)
+* :material-flower-tulip: **Subject** uses matching words in the subject, including XMP tags
+* :material-tag-multiple-outline: **Keywords** uses matching keywords, which include file names, places, and colors
+
+All sources are enabled by default. Labels that you have added yourself, or that were found by image classification and other AI models, are not affected by these settings.
+
+!!! tldr ""
+    We recommend choosing the sources before you index your library for the first time.
+
+### Are labels updated when I change the settings?
+
+Changing these settings does not add or remove any labels right away. The new settings are used when pictures are indexed or edited. To update the pictures you already have, perform a [complete rescan](../library/originals.md#when-should-complete-rescan-be-selected). This removes the labels that came from sources you have turned off, and assigns matching labels again for those you have turned on.
+
+Alternatively, you can run the following [command in a terminal](../../getting-started/docker-compose.md#command-line-interface), which is faster as it does not read your original files again:
+
+```bash
+photoprism optimize --force
+```
+
+!!! note ""
+    If a label was first assigned because of a text and later also found by an AI model, this command may remove it together with the text source. A complete rescan keeps it if the model finds it again.
 
 ## Download
 

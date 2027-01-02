@@ -1,7 +1,7 @@
 # Connecting via WebDAV
 
 WebDAV-compatible apps and clients such as [PhotoSync](mobile-devices.md), Microsoft's Windows Explorer,
-and Apple's Finder can connect directly to PhotoPrism.
+Apple's Finder, and most Linux file managers can connect directly to PhotoPrism.
 
 This mounts the *originals* and/or *import* folder as a network drive, allowing you to open, edit, and delete files from a remote device
 as if they were local.
@@ -130,6 +130,25 @@ If access is denied even though the login credentials are correct, please check 
     If you [cannot connect to your instance via WebDAV](../../getting-started/troubleshooting/windows.md#connecting-via-webdav) using these instructions:
 
     - [ ] You may need to **[change the basic authentication level](../../getting-started/troubleshooting/windows.md#connecting-via-webdav)** in the registry
+    - [ ] You do not have sufficient user rights (try as admin)
+    - [ ] You are experiencing a [general authentication problem](../../getting-started/troubleshooting/index.md#cannot-log-in)
+    - [ ] Your instance or reverse proxy uses an invalid [HTTPS](../../getting-started/using-https.md) certificate
+    - [ ] You are trying to connect to the wrong network or server
+
+=== "Linux"
+
+     1. Open your file manager, for example **Files** (GNOME), **Nemo** (Linux Mint), or **Dolphin** (KDE)
+     2. Press Ctrl+L so that you can enter an address
+     3. Enter the URL as shown above, but replace `https://` with `davs://` in Files and Nemo, or with `webdavs://` in Dolphin, for example `davs://admin@example.com/originals/`
+     4. Press Enter, and then enter your password
+
+    For local instances *without HTTPS*, replace `http://` with `dav://` or `webdav://` instead.
+
+    !!! note ""
+        If uploads with **Dolphin** fail or files are incomplete, your version of KDE may be affected by a [known issue](https://bugs.kde.org/show_bug.cgi?id=524938), for example KDE Frameworks 6.24. In our tests, uploads work with version 6.33. If you cannot update yet, we recommend using a different file manager or the [web upload](../library/upload.md). Please also check your *originals* folder for incomplete files.
+
+    If you cannot connect to your instance via WebDAV using these instructions:
+
     - [ ] You do not have sufficient user rights (try as admin)
     - [ ] You are experiencing a [general authentication problem](../../getting-started/troubleshooting/index.md#cannot-log-in)
     - [ ] Your instance or reverse proxy uses an invalid [HTTPS](../../getting-started/using-https.md) certificate
